@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "We determine the strong W^(1,1) Γ-limit of the planar Aviles–Giga functional with a Euclidean Hessian penalty and an anisotropic well on bounded Lipschitz open sets with free boundary. The well is the positively curved unit circle of a smooth centrally symmetric norm. A potential has finite limiting energy precisely when its gradient lies on this circle almost everywhere and the divergences of its smooth entropy fluxes are dominated, with flux-dependent constants, by a common finite measure. The energy is the integral over gradient jumps of a periodic cell infimum with exact affine ends. This density is comparable to the cube of the jump size. We construct a quartic perturbation of the Euclidean norm for which a periodic array of distance cones costs strictly less than every one-dimensional transition for an axial reversal. For the same norm we give a finite-energy potential whose gradient has infinite variation in every neighborhood of an interior point.",
+  "description": "We determine the strong W^(1,1) Γ-limit of the planar Aviles–Giga functional with a Euclidean Hessian penalty and an anisotropic well on bounded Lipschitz open sets with free boundary. The well is the positively curved unit circle of a smooth centrally symmetric norm. A potential has finite limiting energy precisely when its gradient lies on this circle almost everywhere and the divergences of its smooth entropy fluxes are dominated, with flux-dependent constants, by a common finite measure. The energy is the integral over gradient jumps of a periodic cell infimum with exact affine ends. This density is comparable to the cube of the jump size. For the fourfold symmetric quartic norms of Theorem 2 with −1/801 ≤ δ < 0, a periodic array of distance cones gives a strictly lower cost for a vertical reversal than every one-dimensional transition. For δ = −1/80001 we construct a finite-energy potential whose gradient has infinite variation in every neighborhood of an interior point.",
   "license": "cc-by-4.0",
   "access_right": "open",
   "language": "eng",

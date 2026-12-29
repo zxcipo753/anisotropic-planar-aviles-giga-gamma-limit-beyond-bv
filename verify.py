@@ -53,6 +53,7 @@ def exact_lattice():
     check(delta == -Q(1, 80001) and 8*delta/(1+delta) == k, 'delta')
     # Verify uniform rational majorants on |k|<=.01.
     h = Q(1, 100)
+    check(-h/(8+h) == -Q(1, 801), 'quartic interval endpoint')
     den = 1-h/4
     ell2 = h/4*(2/den+h/4/den**2)
     check(ell2 < 1, 'positive curvature')
@@ -61,11 +62,16 @@ def exact_lattice():
     r2 = (1+h/2)*Q(1, 32)+Q(1, 16)
     check(max(r1, r2) < 1, 'geometric and square root remainders')
     remainder = Q(8, 3)*(2+(Q(1, 2)+h)**2+Q(1, 4)+Q(1, 4))
-    check(remainder < 20, 'integrated remainder')
+    majorant = Q(7361, 1000)
+    check(remainder == Q(27601, 3750) < majorant, 'integrated remainder')
     diff_lo, diff_hi = 2*lo-Q(92, 15), 2*hi-Q(92, 15)
-    check(diff_lo > Q(149, 1000), 'positive derivative')
-    gap = -k*diff_lo-20*k*k
-    check(gap > Q(147, 10**7), 'certified strict improvement')
+    slope = Q(149, 1000)
+    check(diff_lo > slope, 'positive derivative')
+    # The affine lower bound for the saving divided by |k| decreases
+    # with |k|. Its minimum on the stated interval is at |k|=h.
+    check(slope-majorant*h > Q(3, 40), 'uniform strict improvement')
+    gap = -k*slope-majorant*k*k
+    check(gap == Q(1482639, 10**11) > Q(147, 10**7), 'strict improvement')
     # Logarithmic slopes, Jacobian differentiation, rationalization and
     # the primitive of u^4/(1+u^2)^2 used in the B^2 integral.
     for j in range(1, 36):
@@ -90,10 +96,27 @@ def exact_lattice():
     check(1-Q(1, 2) > 0, 'scaled height')
     print('Exact lattice: derivative in (%.12f, %.12f)' %
           (float(diff_lo)-1e-12, float(diff_hi)+1e-12))
+    print('Exact interval: (flat - competitor)/R > 3|k|/40 for -1/100 <= k < 0')
     print('Exact bound: (flat - competitor)/R > 0.0000147 for delta=-1/80001')
 
 
 def exact_local_identities():
+    # In two dimensions tr(H)^2 - |H|_Fr^2 = 2 det(H) for H symmetric.
+    # Include both signs, singular matrices, and the full-rank example -I.
+    matrices = 0
+    for a, b, c in product(range(-4, 5), repeat=3):
+        det = a*c-b*b
+        trace_sq = (a+c)**2
+        norm_sq = a*a+2*b*b+c*c
+        check(trace_sq-norm_sq == 2*det, 'symmetric trace identity')
+        if det >= 0:
+            matrices += 1
+            check(norm_sq <= trace_sq, 'semidefinite trace bound')
+            check((norm_sq == trace_sq) == (det == 0), 'equality case')
+        if (a, b, c) == (-1, 0, -1):
+            check(norm_sq == 2 < trace_sq == 4, 'negative identity')
+    check(matrices == 177, 'semidefinite matrix count')
+    print('Exact trace bound: 177 semidefinite matrices including -I')
     # Vanishing diffuse entropy contraction with a symmetric Hessian,
     # the null direction of a cone and the smoothed min/max Hessian split.
     for a, b, c, x, y in product(range(-2, 3), repeat=5):
@@ -157,9 +180,12 @@ def boundary_counts():
     for n in range(1, 13):
         for bits in product((0, 1), repeat=n):
             crossings = sum(a != b for a, b in zip(bits, bits[1:]))
-            extra = sum(a == 0 and b == 1 for a, b in zip(bits, bits[1:]))
-            extra -= int(bits[0] == 0 and bits[-1] == 1)
-            check(2*extra <= crossings-abs(bits[-1]-bits[0]), 'unmarked arcs')
+            # Runs touching either marked endpoint are already counted.
+            forced = int(bits[0] != bits[-1])
+            runs = [bits[0]] + [b for a, b in zip(bits, bits[1:]) if a != b]
+            for sign in (0, 1):
+                extra = runs[1:-1].count(sign)
+                check(2*extra <= crossings-forced, 'unmarked arcs per sign')
             plus = sum(x == 1 and (not i or not bits[i-1]) for i, x in enumerate(bits))
             minus = crossings+1-plus
             check(max(plus-1, 0)+max(minus-1, 0) <= crossings, 'hole losses')

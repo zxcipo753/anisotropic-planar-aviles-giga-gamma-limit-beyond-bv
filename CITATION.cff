@@ -10,7 +10,7 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-29"
 license: CC-BY-4.0
 repository-code: "https://github.com/zxcipo753/anisotropic-planar-aviles-giga-gamma-limit-beyond-bv"
@@ -34,5 +34,5 @@ preferred-citation:
   year: 2026
   month: 12
   date-released: "2026-12-29"
-  version: "1.0.0"
+  version: "1.0.1"
   notes: "Preprint"
