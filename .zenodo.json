@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "We determine the strong W^(1,1) Γ-limit of the planar Aviles–Giga functional with a Euclidean Hessian penalty and an anisotropic well on bounded Lipschitz open sets with free boundary. The well is the positively curved unit circle of a smooth centrally symmetric norm. A potential has finite limiting energy precisely when its gradient lies on this circle almost everywhere and the divergences of its smooth entropy fluxes are dominated, with flux-dependent constants, by a common finite measure. The energy is the integral over gradient jumps of a periodic cell infimum with exact affine ends. This density is comparable to the cube of the jump size. For the fourfold symmetric quartic norms of Theorem 2 with −1/801 ≤ δ < 0, a periodic array of distance cones gives a strictly lower cost for a vertical reversal than every one-dimensional transition. For δ = −1/80001 we construct a finite-energy potential whose gradient has infinite variation in every neighborhood of an interior point.",
+  "description": "We determine the strong W^(1,1) Γ-limit of the planar Aviles–Giga energy with Euclidean Hessian penalty and an anisotropic well on bounded Lipschitz open sets with free boundary. The well is the positively curved unit circle of a centrally symmetric norm of class C² away from zero. Finite energy is equivalent to a well-valued gradient with two explicit finite entropy productions. No single C^{1,1} entropy suffices. The limit is the integral over gradient jumps of a continuous periodic cell cost comparable to the cube of the jump size. For each 0 < α ≤ 1, in a sufficiently small neighborhood of the circle in the C² Hölder topology with exponent α, only circles have one-dimensional price for every reversal. We compute the exact reversal cost in two sectors of directions for ellipses, including both principal axes. For every noncircular positively curved member of a fourfold symmetric quartic family, a row of distance cones beats the one-dimensional price in a suitable direction. Each admissible norm admits a finite-energy potential whose gradient has infinite variation near an interior point. This revision extends the entropy criterion, the cell comparisons and the distance example of the original preprint.",
   "license": "cc-by-4.0",
   "access_right": "open",
   "language": "eng",

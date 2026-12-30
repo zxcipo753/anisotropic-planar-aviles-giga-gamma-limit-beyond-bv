@@ -25,38 +25,42 @@
 \maketitle
 
 \begin{abstract}
-We determine the strong $W^{1,1}$ $\Gamma$-limit of the planar Aviles--Giga
-functional with a Euclidean Hessian penalty and an anisotropic well on
-bounded Lipschitz open sets with free boundary. The well is the positively
-curved unit circle of a smooth centrally symmetric norm. A potential has
-finite limiting energy precisely when its gradient lies on this circle
-almost everywhere and the divergences of its smooth entropy fluxes are
-dominated, with flux-dependent constants, by a common finite measure.
-The energy is the integral over gradient jumps of a periodic cell infimum
-with exact affine ends. This density is comparable to the cube of the
-jump size. We construct a quartic perturbation of the Euclidean norm
-for which a periodic array of distance cones costs strictly less than
-every one-dimensional transition for an axial reversal. For the same
-norm we give a finite-energy potential whose gradient has infinite
-variation in every neighborhood of an interior point.
+For every centrally symmetric norm with a positively curved $C^2$
+unit circle, we determine the strong $W^{1,1}$ $\Gamma$-limit of the planar
+Aviles--Giga energy with this well and a Euclidean Hessian penalty on
+bounded Lipschitz open sets with free boundary. It is finite exactly
+when the gradient lies on the unit circle almost everywhere and two
+explicit entropy productions are finite measures. No single $C^{1,1}$
+entropy suffices. The limit integrates a continuous periodic cell cost
+over the gradient jumps, without assuming bounded variation. This cost
+is comparable to the cube of the jump size. In a sufficiently small $C^{2,\alpha}$ neighborhood of
+the circle, for each $0<\alpha\le1$, only circles have one-dimensional
+price for every reversal. For ellipses we compute
+this cost in two sectors of reversal directions. Along the longer axis
+a row of distance cones with smoothed seams gives the sharp limiting
+price and beats every one-dimensional profile. Strict improvement
+also occurs for every noncircular positively curved member of a fourfold symmetric quartic family.
 \end{abstract}
 
 \section{The cell formula and the finite-energy class}
 
-A straight fold of a scalar potential admits a simple smoothing. Keep the
-tangential slope fixed and let the normal slope traverse the chord between
-the two gradient values. Can a transition that also varies along the fold
-use less energy? For the well considered here the answer can be yes, even
-arbitrarily close to the circle. In Section~\ref{sec:lattice} we replace a
-single reversal by the distance to a row of points. This comparison also
-explains a feature of the proof of the limit formula. We need one estimate
-to control the total cost of the interfaces created by approximation and
-a second, local argument to obtain the correct density at a jump.
+For the Euclidean circle a straight fold of opening $s$, measured by
+the distance between the two gradients, costs $s^3/3$. A single
+one-dimensional layer gives this price. So does a row of distance
+cones for a full reversal. Stretch the circle into an ellipse while
+keeping the bending energy Euclidean. A reversal along the long axis
+now costs strictly less through the cones. Even giving the two axes
+equal length need not restore one-dimensional optimality.
+
+This distinction matters for recovery beyond BV. The approximation
+must control all the small folds it creates, but need not give them
+their final price. We use one geometric weight for this control and
+recover the exact cell cost only at jumps of the original gradient.
 
 \subsection{The functional and three transition costs}
 
 Let $O\subset\mathbb R^2$ be any bounded Lipschitz open set. Let $F$ be
-a centrally symmetric norm on $\mathbb R^2$, smooth away from the origin,
+a centrally symmetric norm on $\mathbb R^2$, of class $C^2$ away from the origin,
 whose unit circle $K$ has strictly positive curvature. Write
 \[
  \dual(z)=F^\circ(z)=\max_{p\in K}p\cdot z,\qquad W(p)=1-F(p)^2.
@@ -97,7 +101,9 @@ The periodic and one-dimensional costs are respectively
  \qquad
  g_1(p_-,p_+)=2\int_{s_-}^{s_+} W(b\tau+sn)\,ds .
 \]
-The two planes in $\mathcal P(U)$ have their specified additive constants.
+On the unbounded strip $E_h$ denotes the integral of the displayed
+density, with only local Sobolev regularity required. The two planes
+in $\mathcal P(U)$ have their specified additive constants.
 Changing the orientation of a coordinate reparametrizes the test.
 Precomposition with $z\mapsto-z$ gives the convex fold with both slopes
 negated at the same cost. Negating the potential then gives the concave
@@ -106,27 +112,44 @@ We set all three to zero on the diagonal.
 
 \subsection{Entropies and the limit}
 
-Write $p(\theta)$ for the positive polar parametrization of $K$.
-A smooth map $\Phi:K\to\mathbb R^2$ is an entropy if
+Write $p(\theta)$ for the positive polar parametrization of $K$ and
+$P(s)$ for its positive arclength parametrization of period $2L$.
+An entropy is a $C^{1,1}$ map $\Phi:K\to\mathbb R^2$ with
 \[
   \frac{d}{d\theta}\Phi(p(\theta))=a(\theta)Jp'(\theta)
 \]
-for a smooth periodic scalar $a$. We also write $p=Du$ for a gradient
-field, distinguishing the parametrization by its angular argument.
+for a Lipschitz periodic scalar $a$. The coefficient is unchanged by
+reparametrization, up to composition. We call $\Phi$ a test entropy
+if its coefficient is smooth in arclength. Thus on a smooth curve
+these are exactly the smooth entropies. We also write $p=Du$ for
+a gradient field, distinguishing the parametrization by its argument.
 Let $\mathcal A(O)$, abbreviated $\mathcal A$, consist of the
 $u\in W^{1,1}(O)$ for which $p\in K$ almost everywhere and there is
 a finite positive Radon measure $m$ on $O$ satisfying
 \[
  |\operatorname{div}\Phi(p)|\le C_\Phi m
- \qquad\text{for every smooth entropy }\Phi,\qquad C_\Phi<\infty .
+ \qquad\text{for every test entropy }\Phi,\qquad C_\Phi<\infty .
 \]
 The divergences are distributional. The same $m$ must work for every flux.
+
+Here are two test entropies determined by the geometry of $K$. Put
+\[
+ A(s)=(\cos(\omega s),\sin(\omega s)),\quad \omega=2\pi/L,\qquad
+ \frac{d}{ds}\Psi_i(P(s))=A_i(s)JP'(s),\quad i=1,2 .
+\]
+These primitives are periodic since $P'(s+L)=-P'(s)$. The choice of
+arclength origin only rotates the pair, up to additive constants.
+Write $\mu_i=\operatorname{div}\Psi_i(p)$ when $p$ is $K$-valued.
+
 At a point of the approximate jump set $J_p$ the mean errors from two
 distinct states $p^\pm$ in the two half-balls with normal $\nu_p$ tend to
 zero. We orient $\nu_p$ toward the plus side.
 
 \begin{theorem}\label{thm:limit}
-For every pair of states in $K$,
+A potential $u\in W^{1,1}(O)$ belongs to $\mathcal A$ if and only if
+$p=Du\in K$ a.e. and $\mu_1,\mu_2$ are finite Radon measures in $O$.
+No single $C^{1,1}$ entropy gives this criterion, even on a square.
+The cell cost is continuous on $K\times K$ and satisfies
 \[
  c|p_+-p_-|^3\le g(p_-,p_+)=g_P(p_-,p_+)
  \le g_1(p_-,p_+)\le C|p_+-p_-|^3 .
@@ -146,13 +169,18 @@ $g_P(p^-,p^+)\HH\res J_p$ in $O$. For $u\in\mathcal A$ one has
  \operatorname{div}\Phi(p)=
  \big(\Phi(p^+)-\Phi(p^-)\big)\cdot\nu_p\,\HH\res J_p
 \]
-for every smooth entropy.
+for every $C^{1,1}$ entropy (with Lipschitz coefficient $a$). In particular,
+as measures in $O$,
+\[
+ c|p^+-p^-|^3\HH\res J_p\ \le\ |\mu_1|+|\mu_2|
+ \ \le\ C|p^+-p^-|^3\HH\res J_p .
+\]
 \end{theorem}
 
-The entropy condition permits gradients of unbounded local variation. Section~\ref{sec:example} exhibits a state for which
-the sum of the variations across the jumps diverges in every small disk
-about the origin. In the other direction, the theorem uses the entropy
-condition even when the displayed jump integral is finite.
+The jump integral in \eqref{eq:limit} is evaluated only after the
+entropy test. For every $K$ as above, Section~\ref{sec:example}
+constructs a member of $\mathcal A$ whose gradient has infinite
+variation in every neighborhood of an interior point.
 
 \begin{theorem}\label{thm:strict}
 Let
@@ -160,16 +188,87 @@ Let
  F_\delta(x,y)^4=(x^2+y^2)^2+\delta(x^4-6x^2y^2+y^4),
  \qquad R=(1+\delta)^{-1/4}.
 \]
-For $-1/801\le\delta<0$, put $k=8\delta/(1+\delta)$, so that
-$-1/100\le k<0$. For the fold $U(X,Y)=R|Y|$ the lattice in
-Section~\ref{sec:lattice} gives an upper bound $I$ satisfying
+The positive-curvature range is $|\delta|<1/3$. For $-1/3<\delta<0$
+put $k=8\delta/(1+\delta)$. For the fold $U(X,Y)=R|Y|$ the row of
+cones in Section~\ref{sec:lattice} has cost bound $I$ satisfying
 \[
  g_P\le I<g_1=\frac{8R}{3},\qquad
- \frac{8R/3-I}{R}>\frac{3}{40}|k|.
+ \mathcal S(k):=\frac{8R/3-I}{R|k|}>\frac{1}{24}.
 \]
-At $\delta=-1/80001$ the normalized saving $(8R/3-I)/R$ exceeds
-$0.0000147$.
+The saving per $|k|$ for this row is strictly increasing in $k$.
+Its sharp lower and upper bounds are the continuous endpoint values
+$\mathcal S(-4)>1/24$ and $\mathcal S(0)=2\pi-92/15$.
+For $-1/801\le\delta<0$ one has $\mathcal S(k)\ge\mathcal S(-1/100)>0.149$,
+so $(8R/3-I)/R>0.0000149$ at $\delta=-1/80001$.
+For $0<\delta<1/3$ the same conclusions hold with $\delta$ replaced
+by $-\delta$ in the parameters and the fold rotated by $\pi/4$.
 \end{theorem}
+
+\begin{theorem}[Elliptic wells]\label{thm:ellipse}
+Let $F^2(p)=p\cdot M p$ for a positive definite symmetric matrix $M$.
+In a chord frame put $a=\tau\cdot M\tau$, $c_*=n\cdot Mn$,
+$d_*=\tau\cdot Mn$ and $B=M^{-1}$. Define
+\[
+ \ell_M(n)=\max\{n\cdot C n:C=C^t,\ \|C\|_{\rm op}\le1,\
+                                   \operatorname{tr}(BC)=0\}.
+\]
+Then
+\[
+ \min\{1,c_*/a\}\,g_1\le\ell_M(n)g_1\le g_P\le g_1 .
+\]
+Every chord with $c_*\ge a$ therefore has $g_P=g_1$.
+
+For the reversal between $\pm n/\sqrt{c_*}$ put
+$m=B\tau/|B\tau|$. Then
+\[
+ g_P\le\frac{c_*^2+d_*^2}{\det M}\,g_1 ,
+\]
+with equality if $m\cdot Mm\ge Jm\cdot M Jm$.
+In particular, for $F^2(p)=p_1^2/S_1^2+p_2^2/R^2$,
+\[
+ g_P(-Re_2,Re_2)=\frac{8R}{3}\min\{1,S_1^2/R^2\}.
+\]
+The horizontal reversal is given by interchanging the axes.
+\end{theorem}
+
+In principal coordinates let $M=\operatorname{diag}(A_1,A_2)$ with
+$r=A_2/A_1<1$, and write $n=(\sin\theta,\cos\theta)$ up to reflections,
+$0\le\theta\le\pi/2$. The two exact sectors for a reversal are
+$\tan\theta\le r$ and $\theta\ge\pi/4$. In between we obtain
+\[
+ \sin(2\theta)=\ell_M(n)\le \frac{g_P}{g_1}
+ \le\min\{1,r^{-1}\sin^2\theta+r\cos^2\theta\}.
+\]
+In particular strict improvement holds throughout $\tan\theta<\sqrt r$.
+Writing $t=\tan\theta$ in the intermediate sector, the difference
+between the bounds is
+\[
+ \frac{\min\{(t-r)^2/r,(1-t)^2\}}{1+t^2}
+ \le \frac{(1-\sqrt r)^2}{1+r}.
+\]
+Indeed the first quotient increases and the second decreases on
+$[r,1]$, and they cross at $t=\sqrt r$.
+
+\begin{theorem}[Rigidity near the circle]\label{thm:near}
+After a dilation write the radial function of $K$ as $1+f$, with
+$f$ of mean zero. Put $u_*=\|f\|_{L^1}$ (normalized angular measure)
+and $d_*=\|f\|_{C^2}$, using the maximum of the three sup norms.
+There are absolute constants $c_0,c_1>0$ such that if
+\[
+ 0<u_*\le d_*,\qquad d_*\big(1+\log(d_*/u_*)\big)<c_0 ,
+\]
+then some reversal on the normalized curve has $g_1-g_P\ge c_1 u_*$.
+In particular, for each $0<\alpha\le1$, in a sufficiently small
+$C^{2,\alpha}$ neighborhood of the circle, the circle up to dilation
+is the only well for which all reversals have one-dimensional price.
+\end{theorem}
+
+The conclusion also applies along $f=\lambda f_0$ for every fixed
+nonconstant, mean-zero, $\pi$-periodic $C^2$ function $f_0$ and sufficiently small nonzero
+$\lambda$. No reflection symmetry is required. The proof averages
+the error in the cost of a row over its orientation. The linearized
+difference from the flat price has strictly negative Fourier
+multipliers bounded away from zero on the nonconstant modes.
 
 \subsection{Relation to earlier work}
 
@@ -187,8 +286,9 @@ Poliakovsky~\cite{PolI,PolII} distinguished the abstract, tangentially
 periodic and one-dimensional costs
 $E_{\rm abst}\le E_{\rm per}\le E_1$ for problems that include gradient
 fields. For bounded BV limits he obtained a periodic upper bound under
-an extension hypothesis with no boundary mass, and an abstract lower
-bound for autonomous integrands. His equality result for unconstrained
+a global extension hypothesis with no boundary mass
+\cite[Theorem~1.1]{PolI}, and an abstract lower bound for autonomous
+integrands \cite[Theorem~1.2]{PolII}. His equality result for unconstrained
 fields under growth assumptions~\cite[Section~3]{PolII} does not settle
 the comparison here. The field that jumps is $Du$, and every diffuse
 test field must itself be a gradient. Section~\ref{sec:collar} identifies
@@ -197,8 +297,8 @@ Theorem~\ref{thm:limit} is to recover that price without a BV assumption
 on $Du$. Even for the circle, Ambrosio, De Lellis and
 Mantegazza~\cite[Section~3]{ADM} exhibited a potential in their
 finite-energy class $AG_e$ with $Du\notin BV_{\rm loc}$.
-Section~\ref{sec:example} gives a distance
-construction for the quartic well of Theorem~\ref{thm:strict}.
+Section~\ref{sec:example} gives a distance construction for every
+unit curve covered by Theorem~\ref{thm:limit}.
 
 The closest generalized functional is studied by Lamy, Lorent and
 Peng~\cite{LLP}. Passing to the divergence-free field $JDu$ with norm
@@ -206,8 +306,9 @@ $q\mapsto F(-Jq)$ preserves the Euclidean derivative penalty. The
 converse passage to a global potential requires vanishing periods of
 the rotated field on multiply connected domains. They prove compactness
 and rigidity of zero-energy states under weaker assumptions on the norm.
-Their Section~1.5 states the BV upper bound on smooth simply connected
-subdomains. Their Theorem~11 compares the entropy lower density
+Their Section~1.5, (9)--(10), states the BV upper bound on smooth
+simply connected subdomains. Their Remark~14 discusses a two-flux
+compactness argument for the circle. Their Theorem~11 compares the entropy lower density
 $c_{\rm ENT}$ and the one-dimensional upper density $c_{\rm 1D}$
 up to a multiplicative constant depending on the norm. This leaves
 the exact cost undetermined.
@@ -222,39 +323,58 @@ constraint in the limit. The point of Theorem~\ref{thm:strict} is that
 strict improvement occurs for fourfold symmetric norms arbitrarily close
 to the circle, with exact gradient compatibility and both affine ends fixed.
 
-For the Euclidean circle, concentration of entropy productions is
-also addressed in the manuscripts of Jin~\cite{Jin} and Tan, Wang and
-Wu~\cite{TWW}. Their hypotheses involve, respectively, locally finite
-productions for all $C^{1,1}$ entropies and local finiteness for two
-Jin--Kohn fluxes.
-Our concentration statement follows here from the recovery sequence.
+For the Euclidean circle, Lamy and Marconi~\cite[Theorem~1.1]{LM}
+prove concentration under a supercritical Besov assumption.
+The manuscripts of Jin~\cite[Theorem~1]{Jin}
+and Tan, Wang and Wu~\cite[Theorem~A]{TWW} address concentration of
+entropy productions. Their hypotheses involve, respectively, locally
+finite productions for all $C^{1,1}$ entropies and local finiteness for
+two Jin--Kohn fluxes. We use the fourth-power estimate and coefficient
+matching of \cite[Lemmas~2.1--2.2]{TWW}, also used in \cite{PW}.
+For a general unit curve we need two periodic fluxes with both a
+nondegenerate pair of coefficient derivatives and a positive determinant
+on \emph{every} chord. Arclength makes the latter determinant an integral
+of products of two oriented triangle areas. A fourth-power determinant
+bound is also the nondegeneracy assumption in the differential inclusion
+theorem of Lamy, Lorent and Peng~\cite[Theorem~1.3]{LLPrig}.
+Here we construct the matrix curve and allow measure-valued productions.
+We give the argument in Section~\ref{sec:lower}. Concentration will
+follow from recovery.
 
-The geometric part of our argument develops the descending paths and
-opposite sublevel counts of the planar Euclidean preprint~\cite{PW}.
-In particular, the use of exceptional steps, stopping at first contact,
-and retaining marked boundary components in
-Sections~\ref{sec:sources}--\ref{sec:counts} follows that work.
-Related preprints treat a Riemannian metric on a surface~\cite{WPsurf},
-scalar potentials in dimensions at least three~\cite{WPhigh}, and
-boundary costs for solenoidal fields in those dimensions~\cite{WPsol}.
-In the present problem the Hessian penalty stays Euclidean while the
-unit curve varies. The turning calculation consequently supplies a
-geometric weight which need only be comparable to the transition cost.
-We prove the required estimates below without invoking a theorem from
-any of these preprints or assuming concentration of entropy productions.
+The Euclidean preprint~\cite{PW} treats free and clamped data and
+identifies the free density as exactly one third of the cubed jump.
+We follow its descending paths and opposite sublevel counts, including
+exceptional steps, stopping at first contact and keeping marked boundary
+components. Related preprints treat a Riemannian metric on a
+surface~\cite{WPsurf}, scalar potentials in dimensions at least
+three~\cite{WPhigh}, and solenoidal fields in those
+dimensions~\cite{WPsol}. Here the boundary is free and only the
+well changes. Even for an ellipse, making the well round by a linear
+change of variables changes the Hessian penalty. Theorem~\ref{thm:ellipse}
+quantifies the resulting discrepancy. We prove the estimates needed
+below without assuming a theorem from any recent preprint.
 
 \subsection{Plan of the proof}
 
-Section~\ref{sec:collar} proves that a free square test can be made
-periodic. Sections~\ref{sec:lower} and~\ref{sec:structure} give the lower
-bound and the pointwise structure needed for recovery. The main
-approximation problem is to construct eikonal potentials with BV gradients
-while controlling the cubic jump measure locally, including at the free
-boundary. Sections~\ref{sec:turn}--\ref{sec:boundary} solve this problem
-using signed turning and paths of decreasing potential.
-Section~\ref{sec:recovery} then inserts periodic tests at actual jumps
-of the limit. The proof of Theorem~\ref{thm:strict} uses only the cell
-construction and can be read directly after Section~\ref{sec:collar}.
+Section~\ref{sec:collar} turns a free square into a periodic cell.
+We switch between two nearby potentials at variable heights against
+a corrugated barrier with slopes on $K$. This avoids any prescribed
+rate of convergence relative to the diffuse scale.
+Sections~\ref{sec:lower} and~\ref{sec:structure} prove the entropy
+criterion, the lower bound and the alternative between flat scales
+and jumps.
+
+One cap integral on $K$ has three uses in recovery. It measures
+the turn lost at a fold, the charge of a segment of descending path
+and, up to constants, the cubic jump cost. Using both signs of the
+potential cancels the boundary variation in the turning formula.
+Sections~\ref{sec:turn}--\ref{sec:boundary} thereby give BV gradient
+approximations with local cubic control and no boundary excess.
+Section~\ref{sec:recovery} first converts this control into a diffuse
+bound and then inserts periodic tests at the jumps of the limit.
+The cell comparisons in Section~\ref{sec:lattice} can be read after
+Section~\ref{sec:collar}. Section~\ref{sec:near} uses the limit
+formula to compare rows of cones in arbitrary directions.
 
 We use the area, coarea, differentiation and covering theorems, the BV
 chain, slicing and trace rules~\cite{AFP}, the compensated compactness
@@ -276,7 +396,9 @@ Truncate the slope to its end states far out in the tails. Translate it so
 that the total integral of its deviation from the step is zero. This is
 possible because the integral changes linearly with nonzero slope under
 translation. Integration gives the two required planes with no constant
-offset. The cost tends to $g_1$.
+offset. The cost tends to $g_1$. If the chord passes through zero, the
+$C^{1,1}$ regularity of $F^2$ suffices for this construction, followed
+by the smoothing described below.
 
 The Hessian of $F^2$ is uniformly positive definite and bounded off zero,
 by curvature, homogeneity and compactness. Moreover $F^2$ is $C^{1,1}$
@@ -426,6 +548,16 @@ outside $N$ in the limit. The full boundary collar therefore permits us to repea
 joined square periodically with affine increment and continue by the two planes. The
 periodic test uses $h=\varepsilon_i$. This gives $g_P\le g$ on sending $\rho$ to zero.
 
+For lower semicontinuity, let distinct pairs tend to a distinct pair,
+choosing convergent frames. Select one free test per pair with parameter
+below $1/i$, $W^{1,1}$ error below $1/i$ and cost at most the corresponding
+$g+1/i$. Every fixed concentric square of side $r<1$ in the limiting
+frame is eventually contained in the moving squares. The wedges converge
+there in $W^{1,1}$. Restricting and rescaling thus gives $r g$ at the
+limiting pair as a lower bound for the lower limit of the costs.
+Let $r\uparrow1$. Together with upper semicontinuity and the cubic
+bound at the diagonal, this proves continuity.
+
 A countable exact flatness criterion follows. Fix a smooth one-dimensional interpolation
 $V=bx+V_0(t)$ equal to the planes off $|t|<1$. For each integer $L\ge2$ use
 $v=V+\chi_L(t)P(x,t)$, with a fixed smooth cutoff equal to one on $[-L+1,L-1]$ and zero
@@ -443,6 +575,117 @@ functional.
 
 \section{Entropy measures and the lower bound}\label{sec:lower}
 
+\subsection{Two fluxes on an arbitrary unit curve}
+
+\begin{lemma}[Chord determinant]\label{lem:chord}
+For $p,q\in K$, writing $\Delta\Psi_i=\Psi_i(q)-\Psi_i(p)$, we have
+\[
+ \det(\Delta\Psi_1,\Delta\Psi_2)\ge c|p-q|^4 .
+\]
+\end{lemma}
+\begin{proof}
+Interchange the endpoints if necessary so that the positive arc
+$[s_0,s_0+h]$ from $p$ to $q$ has length $0<h\le L$. The case $p=q$
+is immediate. On $D=[s_0,s_0+L]$ set $Y=JP'$ on the arc and $Y=0$
+on its complement. Write $[X_1,X_2,X_3]=\det(X_2-X_1,X_3-X_1)$.
+Since $\int_D A=0$, expansion of a $3$ by $3$ determinant gives
+\[
+\begin{aligned}
+ L\det(\Delta\Psi_1,\Delta\Psi_2)
+ &=\det\int_D \binom{1}{A}(1,Y^t)\,ds\\
+ &=\int_{\substack{s<t<u\\s,t,u\in D}}
+   [A(s),A(t),A(u)]\,[Y(s),Y(t),Y(u)]\,ds\,dt\,du .
+\end{aligned}
+\]
+Indeed, expand by rows using three independent variables, then collect
+their six orders. The first triangle is positive almost everywhere
+because $A$ goes once around the circle. On the active arc the unit
+vector $JP'$ turns strictly through at most $\pi$. Three active points
+give a positive second triangle, two followed by zero give a nonnegative
+one, and fewer give zero. In particular there is strict positivity even
+when $h=L$.
+
+For short arcs expand the original two by two determinant instead.
+With $\kappa$ the curvature of $K$, the integrand on
+$s_0<s<t<s_0+h$ is
+\[
+ \det(A(s),A(t))\det(JP'(s),JP'(t))
+  =\sin(\omega(t-s))\sin\left(\int_s^t\kappa(\xi)\,d\xi\right).
+\]
+Its integral is $\omega\kappa(s_0)h^4/12+o(h^4)$ uniformly.
+Compactness gives the remaining bound.
+\end{proof}
+
+\begin{lemma}[Control by the pair]\label{lem:pair}
+If $p=Du\in K$ a.e. and $m_0=|\mu_1|+|\mu_2|$ is locally finite, then
+$|\operatorname{div}\Phi(p)|\le C_\Phi m_0$ for every test entropy.
+\end{lemma}
+\begin{proof}
+We give the local translation and matching argument of
+\cite[Lemmas~2.1--2.2]{TWW} in these coordinates.
+Write $\Delta_h G=G(\cdot+h)-G$ and $G_i=\Psi_i(p)$.
+For $0\le\eta\le1$ smooth with compact support in $V\Subset O$ open,
+and $|h|$ small,
+\[
+ \left|\int\eta\det(\Delta_h G_1,\Delta_h G_2)\right|
+ \le C|h|\left(m_0(V)+\int |D\eta|\,|\Delta_h G_2|\right).
+\]
+Indeed for smooth $G_1$ use
+\[
+ \Delta_h G_1=h\int_0^1\operatorname{div}G_1(\cdot+th)\,dt
+       +J\nabla\int_0^1 Jh\cdot G_1(\cdot+th)\,dt .
+\]
+The scalar primitive is bounded by $C|h|$. Integrate its gradient
+against $\eta\Delta_h G_2$ by parts. Mollifying both fields with
+translated supports still inside $V$ gives the estimate for the
+original fields. The last integral is $o(1)$ by translation continuity.
+Lemma~\ref{lem:chord} and averaging give
+\[
+ Q_r(x)=\frac{1}{r|B_r|}\int_{B_r}|\Delta_h p(x)|^4\,dh,\qquad
+ \limsup_{r\downarrow0}\int\eta Q_r\le C m_0(V).
+\]
+
+In arclength write $(\Phi\circ P)'=a JP'$. At any $s$ choose
+$\xi\in\mathbb R^2$ and $\gamma\in\mathbb R$ so that
+$\xi\cdot A+\gamma$ matches $a$ through order two there. The coefficients
+are uniformly bounded since $\det(A',A'')=\omega^3$. Integrating the
+Taylor remainder from $P(s)$ and matching the value by a vector $C_s$
+gives, for every $q\in K$,
+\[
+ \left|\Phi(q)-\sum_i\xi_i\Psi_i(q)-\gamma Jq-C_s\right|
+ \le C_\Phi |q-P(s)|^4 .
+\]
+Here short arclength and chord length are comparable. At almost every
+$x$ choose $P(s)=p(x)$ and freeze the coefficients while testing in
+the other variable against $D\rho_r(x-\cdot)$, for a smooth probability
+mollifier supported in $B_r$ with $|D\rho_r|\le Cr^{-3}$.
+Since $\operatorname{div}Jp=0$, we get
+\[
+ |(\operatorname{div}\Phi(p))*\rho_r|(x)
+ \le C_\Phi\big((m_0*\rho_r)(x)+Q_r(x)\big).
+\]
+Integrate against $\eta$ and let $r\downarrow0$. Taking cutoffs equal
+to one on arbitrary compact subsets of $V$ gives the variation bound
+on $V$ by duality, and then on all open sets by exhaustion.
+\end{proof}
+
+Thus we may take $m=m_0$ throughout the proof for members of $\mathcal A$.
+To see why one flux cannot suffice, fix any $C^{1,1}$ entropy.
+If $a$ is constant its normal jump vanishes on every chord. Otherwise
+take Lebesgue points of $a'$ of opposite strict signs. Center short
+arcs of the same polar width $h$ at these two points. In
+\eqref{eq:flux} below, the weight on each cap is $O(h^2)$ and has
+integral comparable to $h^3$. Replacing $a'$ by its central value
+thus costs $o(h^3)$, so the two signed integrals have opposite signs.
+The integral depends continuously on the center by dominated
+convergence. This gives a distinct pair with zero normal jump.
+Alternate these states in parallel layers normal to their difference,
+accumulating on one interior line of a square.
+Integrating the two normal slopes and adding the common tangential plane
+gives a Lipschitz potential. Its chosen flux has constant normal component
+and zero divergence even at the accumulation line. But the cubic jump
+measure is infinite, which \eqref{eq:mass} below rules out in $\mathcal A$.
+
 \subsection{Cap weights and jump densities}
 Recall the parametrization of $K$ by polar angle $\theta$, with $p(\theta+\pi)=-p(\theta)$.
 The entropy condition prescribes the derivative of $\Phi$ in the tangent
@@ -453,7 +696,11 @@ is skew on $K$. In a tube about $K$ set
      =\Phi(p(\theta))+s a(\theta)Jd(p(\theta)).
 \]
 After a cutoff away from $K$ we retain $D\widetilde\Phi=aJ$ on $K$.
-The symmetric part of the derivative is bounded by $C_\Phi|W|$.
+The symmetric part of the derivative is bounded by $C_\Phi|W|$
+for test entropies. Indeed in the tube the derivative agrees with
+$aJ$ on the normal vector and differs from it on the angular
+coordinate vector by $s a'Jd$. The frame is uniformly invertible,
+$|s|\asymp |W|$ and the normal is $C^1$.
 Writing $\Phi$ also for this extension and using symmetry of the Hessian gives $|\operatorname{div}\Phi(Dv)|\le C_\Phi |W(Dv)||D^2v|$. Bounded energy
 and strong convergence imply membership of the limit in $\mathcal A$, with $m$ the interior
 restriction of any weak limit of the energy measures on $\bar O$.
@@ -464,7 +711,7 @@ define the cap weight
  k=k(\tau,b)=\int_{p\cdot\tau>b}(p\cdot\tau-b)\,d\theta .
 \]
 The arc has angular length at most $\pi$. At $b=0$ either choice gives the same integral.
-Positive curvature and smooth regular parametrization give
+Positive curvature and the regular $C^2$ parametrization give
 $c|p_+-p_-|^3\le k\le C|p_+-p_-|^3$.
 Indeed on short arcs the projection has negative second derivative bounded away from zero
 and bounded in magnitude, so compare with parabolas vanishing at the endpoints. The
@@ -473,11 +720,11 @@ $k(\tau,\dual(\tau))=0$. For an entropy, the normal flux difference in absolute 
 \begin{equation}\label{eq:flux}
  \big|(\Phi(p_+)-\Phi(p_-))\cdot n\big|=\left|\int_{p\cdot\tau>b}a'(\theta)(p\cdot\tau-b)\,d\theta\right|
 \end{equation}
-by integration by parts. On any proper closed arc one can arrange $a'=1$ by smooth periodic
-extension of a linear function there and correcting $\int aJp'=0$ with two bumps in the
-unused interval at nonparallel tangents. Finitely many such arcs suffice to contain all the
-caps of angular width at most $\pi$. Fix these finitely many fluxes. Their summed absolute
-normal jumps dominate $k$ and are bounded by $Ck$.
+by integration by parts. For the two fixed fluxes the sum of absolute normal
+jumps is comparable to $k$. The upper bound follows from
+\eqref{eq:flux}. For the lower bound expand the determinant of
+Lemma~\ref{lem:chord} in tangential and normal components, using
+$|\Delta\Psi_i|\le C|p_+-p_-|$.
 
 For a BV well-valued gradient their divergences have only jump parts. The diffuse part of
 the derivative of the gradient is symmetric and the BV chain rule with the skew extension
@@ -504,7 +751,9 @@ particular
 \begin{equation}\label{eq:mass}
  \lambda=|p^+-p^-|^3\HH\res J_p\le C m
 \end{equation}
-for $u\in\mathcal A$, with the constants of the fixed entropies absorbed.
+for $u\in\mathcal A$. With $m=m_0$ the constant depends only on $F$.
+For a different control in the definition of $\mathcal A$ it also
+absorbs the two domination constants.
 
 On a wedge, \eqref{eq:mass} proves $g\ge c|p^+-p^-|^3$ with constants depending only on $F$ by the
 diffuse estimate. Here the constants for the finite family come from their fixed
@@ -527,32 +776,23 @@ bound including the infinite case.
 
 In a dilation by $r$ about $x$ use $m(x+r\,\cdot)/r$ as control. If these measures have
 locally bounded masses, subsequences of the gradients converge strongly locally in all
-finite $L^q$ spaces. Here are details. Divergences of each bounded smooth entropy are
+finite $L^q$ spaces. Here are details. Divergences of the test entropies are
 precompact in $H^{-1}_{\mathrm{loc}}$ by compactness of bounded measures in
 $W^{-1,q}_{\mathrm{loc}}$ for $1<q<2$ (dual compact Sobolev embedding) and interpolation
-with the uniform $W^{-1,s}$ bounds for $s>2$. The div--curl lemma~\cite{Murat,Tartar}, with
-one flux rotated, gives
+with the uniform $W^{-1,s}$ bounds for $s>2$. Apply the div--curl lemma~\cite{Murat,Tartar} to
+$\Psi_1(p)$ and the rotation of $\Psi_2(p)$. At almost every point
+the Young probability $\sigma$ satisfies
 \[
- \langle\det(\Phi,\Psi)\rangle=\det(\langle\Phi\rangle,\langle\Psi\rangle)
+ \iint\det(\Psi_1(q)-\Psi_1(p),\Psi_2(q)-\Psi_2(p))\,
+                     d\sigma(p)d\sigma(q)=0
 \]
-for the Young probabilities, simultaneously by separability.
-
-For a unit direction $d$ define $X_d(p)=\mathbf{1}_{\{\det(d,d(p))>0\}}$. The flux $d X_d$
-is a bounded pointwise limit off its two discontinuities of smooth entropies. Its angular
-derivative consists of opposite atoms parallel to the ray at the two antipodal points.
-Approximate by scalar bumps times $Jp'$ at opposite points, with matching scalar
-coefficients so the vector integral cancels, and normalize the primitives. For almost every
-$d$ the discontinuities are null for the probability. For clarity, one first imposes the
-identity on a countable dense subset of smooth fluxes on $K$, then extends by uniform
-convergence for each fixed Young probability. Taking two nonparallel good directions in the
-determinant identity gives zero covariance of their indicators. Let one direction tend to
-the other to get zero variance. The indicators distinguish any two states on a positive
-interval of directions, so the probability is Dirac. This proves the asserted strong compactness since the states lie on the compact curve $K$.
+by expansion. Lemma~\ref{lem:chord} forces $\sigma$ to be Dirac.
+Compactness of $K$ then gives the asserted strong convergence.
 
 \subsection{Zero production and traces on graphs}
 
 \begin{lemma}\label{lem:rigid}
-On a convex open set, a gradient with values in $K$ and zero smooth
+On a convex open set, a gradient with values in $K$ and zero test
 entropy productions is either continuous up to a choice of representative,
 or the gradient of $c\pm\dual(\cdot-z)$ for an interior point $z$.
 In the continuous case the ray field is constant along its characteristic
@@ -561,8 +801,15 @@ an affine boundary trace also forces an affine potential.
 \end{lemma}
 
 \begin{proof}
-When all smooth productions vanish on a convex open set, $\partial_d X_d=0$ for almost
-every $d$ by the same approximation. For every pair of Lebesgue points $x,y$ of the ray
+For a unit vector $d$ put $X_d(p)=\mathbf 1_{\{\det(d,d(p))>0\}}$.
+The flux $d X_d$ is a bounded pointwise limit of test entropies off
+its two discontinuities. Its angular derivative consists of opposite
+atoms parallel to $Jp'$ at antipodal points. Approximate by narrow
+arclength bumps times $JP'$ there, using equal scalar coefficients on
+opposite bumps so the vector integral vanishes, and normalize the
+primitives on the zero arc. For almost every $d$ the field takes the
+exceptional values only on a null set by Fubini. Hence zero test
+productions give $\partial_d X_d=0$ for almost every $d$. For every pair of Lebesgue points $x,y$ of the ray
 field $q=d(p)$ one has
 \begin{equation}\label{eq:rays}
  \det(y-x,q(x))\det(y-x,q(y))\ge0.
@@ -607,8 +854,11 @@ Lemma~\ref{lem:rigid} gives one plane on each side. The common tangential
 slope fixes the chord, so there are at most two possible gradient values.
 The densities of the finite
 flux family in \eqref{eq:flux} distinguish a nontrivial fold from an affine solution and
-its sign from the opposite sign. Thus a fold is a genuine approximate jump. Otherwise the
-mean oscillation tends to zero, even if the affine direction has not been specified.
+its sign from the opposite sign. Thus a fold is a genuine approximate jump. Otherwise even the affine
+state is unique. The averages of $p$ over shrinking balls vary
+continuously with radius and have a connected cluster set, here
+contained in a set of at most two points. Strong compactness also
+gives vanishing mean oscillation.
 
 \section{Affine approximation outside the jump set}\label{sec:structure}
 
@@ -662,13 +912,13 @@ $\int\zeta\,d\nu_*=1$. Then
  L(\Phi)=-\int\Phi(P_*)\cdot\nabla\zeta\,dz,\qquad
  |L(\Phi)|\le\|\Phi\|_\infty\|\nabla\zeta\|_1 .
 \]
-Uniform approximation now extends \eqref{eq:tangent} to every smooth
+Uniform approximation now extends \eqref{eq:tangent} to every test
 entropy for every tangent pair at this point.
 
 Fix any one such pair $(P,\nu)$. For each of $P_*,P$ push forward area
 on $B_l(0)$ by its ray field for every integer $l\ge1$. Discard the atoms of
 these angular measures and their antipodes, a countable set of directions
-which may depend on $P$. For each remaining $d$ the smooth approximations
+which may depend on $P$. For each remaining $d$ the test entropy approximations
 to $dX_d$ converge boundedly almost everywhere for both fields. Testing
 first on the reference field gives the limiting coefficient
 \[
@@ -769,10 +1019,13 @@ unordered pair. Indeed the graph blow-up argument of Section~\ref{sec:lower} app
 \eqref{eq:tangent} with the common control $\nu$. Where its length density is positive the
 flux functional is a positive multiple of $L$, which is nonzero by \eqref{eq:steps}.
 
-Two such nonzero jump functionals proportional on all entropies have the same endpoints. In
+Two such nonzero jump functionals proportional on all test entropies have the same endpoints. In
 the scalar variable $a$ the functional, up to sign, integrates $a$ against
 $\mathbf{1}_{\mathrm{cap}}(p\cdot\tau)'$. Equality up to a factor on $\int a Jp'=0$ allows
-only a smooth linear combination of the components of $Jp'$ as difference. The two nonzero
+only a constant linear combination of the continuous components of $Jp'$ as
+difference. Indeed the annihilator of the kernel of the two moment
+maps is their span, and smooth functions of arclength are uniformly
+dense in the continuous coefficients. The two nonzero
 jumps of each kernel at the transverse endpoints must therefore coincide in location.
 
 \subsection{Vortices away from the graph}
@@ -853,7 +1106,9 @@ $W^{1,1}$, such that
 \end{proposition}
 Here and below $\lambda_v=|(Dv)^+-(Dv)^-|^3\HH\res J_{Dv}$ and $\lambda=\lambda_u$. The
 proof occupies this section and Sections~\ref{sec:sources}--\ref{sec:counts}, using a disk
-repair proved in Section~\ref{sec:boundary}. We may work componentwise. The intrinsic $\dual$-length metric
+repair proved in Section~\ref{sec:boundary}. We may work componentwise. A finite Lipschitz chart cover and
+interior compactness give finitely many components with disjoint closures.
+The intrinsic $\dual$-length metric
 on $\bar O$ is compatible with its topology by the Lipschitz charts. A well-valued gradient
 gives a continuous representative with this Lipschitz bound, by segment integration in
 balls, then approximation of paths in the closure by interior paths. Locally the latter
@@ -959,11 +1214,13 @@ observations justify \eqref{eq:turn} by ordinary piecewise smooth turning, ignor
 finitely many critical values. Strict sublevels at regular values have the same component
 and hole counts as their closures by the local collars at transverse crossings.
 
-\subsection{Passage to a smooth unit curve}
-Approximate its radial function in $C^3$ by positive even-under-antipodes trigonometric
+\subsection{Passage to the given unit curve}
+Approximate its radial function in $C^2$ by positive even-under-antipodes trigonometric
 polynomials, enlarging radially by factors tending to one so the new dual distances
-dominate $\dual$. These curves are semialgebraic, strictly convex for large indices, and
-the estimates above are uniform. For fixed finite graphs and a fixed polygon,
+dominate $\dual$. These curves are semialgebraic and strictly convex for large
+indices. The curvature bounds, cone Hessian estimates and comparisons with
+the cubic weight are uniform. No uniform bound on the number of strata
+is needed. For fixed finite graphs and a fixed polygon,
 \eqref{eq:envelope} converges uniformly by distance comparison. Gradients converge strongly
 on compact subsets by strict convexity, weak convergence and the well condition. Indeed the
 limit has unit norm by the last-leg argument off the finite sources.
@@ -981,10 +1238,12 @@ For any open set where these limits have locally BV gradients,
 \begin{equation}\label{eq:semicont}
  \lambda_v(G)\le C\liminf_j (K_j^++K_j^-)(G).
 \end{equation}
-Use the fixed finite entropies in \eqref{eq:flux}, adjusting their scalar coefficients by
-two fixed bumps to correct the periodicity moments for the approximating curves. The
-corrections go to zero smoothly, since the two moment vectors stay linearly independent.
-The constants in the cap comparisons are uniform by $C^3$ convergence. Apply distributional
+Use the pair $\Psi_i$ for each approximating curve, normalizing
+arclength by its period and fixing the same initial polar angle and
+primitive values. In polar coordinates the coefficients converge in
+$C^1$, so the fluxes converge uniformly. The upper bound in
+\eqref{eq:flux} is uniform by $C^2$ convergence. On the limit curve
+the reverse estimate follows from Lemma~\ref{lem:chord}. Apply distributional
 lower semicontinuity to the resulting fluxes. This rule also holds on the interiors of rim
 fills, by local semiconcavity and the same convergence argument. It avoids any assumption
 of algebraicity of the given norm.
@@ -1040,8 +1299,9 @@ sufficiently large fixed $K_0$ and $A=K_0,K_0/L$,
 If this fails, normalize the larger radius to one and use Section~\ref{sec:lower}. After
 extraction the limiting solution has zero production in the unit ball. A signed vortex
 centered in the half-ball is ruled out by its second difference at the center on opposite
-increments of length $1/4$, contradicting the affine fit. On the half-ball the vortex-free
-estimate gives based error $C/A<\delta$ at radius $1/A$. Compactness includes uniform
+increments of length $1/4$, contradicting the affine fit. The open half-ball is therefore vortex-free, even if the original
+ball contains an off-center vortex. Apply the interior Lipschitz
+estimate in its concentric quarter-ball. It gives based error $C/A<\delta$ at radius $1/A$. Compactness includes uniform
 convergence of potentials up to the ball by equicontinuity. This proves \eqref{eq:scale}.
 
 \paragraph{Selecting the preliminary disks.}
@@ -1156,7 +1416,14 @@ many endpoints.
 Extend constantly to a common time and extract a uniform limit with convergent terminal
 times, and weak limits of the pushed ordinary and skip costs. The ordinary limit is at most
 $\Lambda_U$, because the open height intervals are disjoint and each charging set is within
-$C\sigma$ of its segment.
+$C\sigma$ of its segment. More precisely, for a nonnegative continuous
+test $\xi$, summing the step inequalities gives a bound by
+\[
+ \int \xi\,d\Lambda_U+\omega_\xi(C\sigma)\Lambda_U(O)
+       +\sigma\|\xi\|_\infty\operatorname{osc}U ,
+\]
+where $\omega_\xi$ denotes the modulus of continuity on a common
+compact neighborhood of the paths.
 
 For label $j$ the skip cost is at most $C s_j$, since its endpoint heights all lie in one
 interval of that length. Any limiting skip measure is concentrated in $H$. Outside the
@@ -1177,7 +1444,8 @@ first contact outside $H$ with an
 older retained path, if any. The contact set is closed since it is the
 intersection of a finite union of compact images with the complement
 of the open set $H$. Mark contacts on both paths.
-Outside $H$ the images are injective by height, disjoint except at finitely many endpoints,
+A path stopped at time zero requires no new edge.
+Outside $H$ the retained paths are injective by height, disjoint except at finitely many contacts,
 so their total charge is bounded by $\Lambda_U$ by restriction to the images. The pushed
 costs have no atoms there, since the height identity makes the preimage of each such point
 a singleton on each path.
@@ -1196,8 +1464,8 @@ There are finitely many removed intervals and path indices decrease at
 contacts, so this gives an exit outside $W_0$. Thus every source in $W_0$ has a finite
 directed continuation out. Added lengths are $O(\eta)$ counting both orientations.
 
-Outside holes the price derivative is $-1$ a.e. in the time parameter by
-locality. There the length charge equals \eqref{eq:path} and upward variation is zero. The
+On the retained parts of the original paths outside the holes the
+price derivative is $-1$ a.e. in the time parameter by locality. There the length charge equals \eqref{eq:path} and upward variation is zero. The
 short remaining excursions and added curves have both quantities bounded by a constant
 times their lengths.
 
@@ -1247,6 +1515,8 @@ gradients on the selected circles tend to zero. We specify the selection
 after the counting argument. Estimate~\eqref{eq:semicont} will transfer
 the bounds to $v_n$.
 
+Use $H_i$ only for the disjoint open disks, so that every rim
+$\partial H_i$ is contained in the coincidence set outside $H$.
 Let $D_0\Subset W_0$ be a generic test disk of radius $r$ with center outside $H$. Write
 $E=\partial D_0\setminus H$, $\ell=\HH(\partial D_0\cap H)$. If the connected circle lay
 entirely in $H$, it would lie in one open hole, which by convexity would contain the
@@ -1398,8 +1668,11 @@ radii in $(3s,4s)$. They have bounded multiplicity even doubled and cover $P$ ex
 possibly inside the finitely many holes with $R_i\ge s/2$, by moving to the boundary of any
 smaller hole. If the remainder is empty no tests are needed.
 
-Use slicing for the sequences in $n$ and for each countable sequence of norm approximations
-at fixed $n$. After fixing the finitely many radii, choose for each $n$ a common algebraic
+First take a subsequence with summable $L^1(O\setminus H)$ gradient
+errors for the two envelopes. For each fixed $n$ also take a sequence
+of norm approximations with summable local gradient errors on the
+test annuli. Coarea and a countable intersection give a common
+full-measure choice of radii for all these convergences. After fixing the finitely many radii, choose for each $n$ a common algebraic
 approximation close enough to have uniform and circle errors below $1/n$, segment charges
 within total error $1/n$ (the slopes are admissible since distances increased), and
 $\lambda_{v_n}(D_0)\le C(K_n^++K_n^-)(D_0)+1/n$
@@ -1519,9 +1792,11 @@ rim. This gives $|z-y|\le C|d\cdot n_{\mathrm{in}}|$ for any target on the ray i
 In coordinates $z=y(s)+r d(s)$ the derivative norm of the gradient times the absolute
 Jacobian is $|dp/ds|$, since $|\nabla s|=1/|\det(z_s,d)|$.
 
-The critical image is null by the area formula. On countably many
-inverse charts use locality of approximate derivatives on the active
-sets. Integrating first in $r$ up to $C|d\cdot n_{\mathrm{in}}|$
+The critical image is null by the area formula. Partition the regular
+parameter set into disjoint Borel pieces subordinate to a countable
+cover by inverse charts. On the active sets in each image use locality
+of approximate derivatives. Integrating first in $r$ up to
+$C|d\cdot n_{\mathrm{in}}|$
 cancels the denominator above. Summing over both branches bounds the
 integral of the Hessian norm on these sets by
 $C\int_A(1+|f_j''|)\,ds$, even counting overlaps. At points of second
@@ -1683,8 +1958,12 @@ convexity gives continuity in normal and slope up to tangency. The branch is sel
 the normal component of the ray.
 
 \paragraph{Estimates on the two arcs.}
-On the polygon top gradients are outgoing or tangent a.e. by the last leg from
-the data, since a nonvertex open side has no local sources. Thus
+On the polygon top the trace rays are outgoing or tangent a.e.
+Indeed about a nonvertex point take a ball missing the data and
+meeting only that side. Minimizers arriving near its center travel
+straight from the last crossing of the sphere, by local convexity.
+These legs have lengths bounded away from zero, so a limiting ray
+ending on the side has nonnegative outward normal component. Thus
 \[
  \liminf\int_{\mathrm{top}}B\,ds\ \ge\ 2 B(e_2,p_0).
 \]
@@ -1790,6 +2069,8 @@ vertical radius $A R$ with $A$ sufficiently large depending on the chart slope. 
 derivative test on $x^2/4+g(x)^2/A^2$ gives two crossings and containment of the required
 ball in the ellipse, in normalized coordinates. Use a generic small dilation and a
 polygonal top just outside as before. The estimates following \eqref{eq:entries} apply.
+In particular, the whole part of $\bar O$ in the ball lies inside
+the patch, since the top is taken strictly above the physical graph.
 
 Fix an error $\varepsilon>0$. At good boundary points choose arbitrarily small patches
 with cost at most $\varepsilon R$ for all sufficiently late old indices,
@@ -1905,9 +2186,12 @@ error is below $\alpha$ and the absolute error below $\alpha |p^+-p^-|^3$.
 For the inner sequence use its repetitions at period $\varepsilon/(rh)$ on the normalized
 square. For the outer one use the given approximations, subtracting the same center value
 before normalization. For a concave jump apply the construction after a change of sign.
-Their normalized values and gradients satisfy the requisite tolerances at all sufficiently
-small fixed $r$ followed by small $\varepsilon$, by strong convergence and the bounded
-energy as in Section~\ref{sec:collar}. The open retained region $N$ satisfies
+First choose $r$ so that the based rescaling $u^{x,r}$ is within
+half the value and gradient tolerances of the wedge. At this fixed
+$r$ the outer approximations converge uniformly and in gradient
+$L^4$ to $u^{x,r}$ as in Section~\ref{sec:collar}, while the inner
+ones converge to the wedge. The tolerance version of
+Lemma~\ref{lem:join} now applies for all sufficiently small $\varepsilon$. The open retained region $N$ satisfies
 \[
  \mu(Q_r\setminus N_r)\le C\alpha (\mu+\lambda)(Q_r)
 \]
@@ -1917,7 +2201,7 @@ normalized additive errors times $r$ have the same bound.
 
 Choose the squares of diameter below $\alpha$ with arbitrarily small total available area
 by restricting to an open set of small area containing the jump set. Vitali selection for
-the finite rectifiable measure $\lambda+\mu$ gives disjoint squares covering almost all the
+the finite rectifiable measure $(\lambda+\mu)\res O$ gives disjoint squares covering almost all the
 interior mass. Indeed their circumscribed balls have bounded mass ratio to the squares at
 each positive density point. Equivalently, one can apply the Vitali covering theorem for
 sets of bounded eccentricity with this local doubling bound. Keep a finite disjoint family
@@ -1975,66 +2259,168 @@ closure has no boundary part. Apply \eqref{eq:replace} to this last family with 
 periodic prices. This proves the upper bound of \eqref{eq:limit}. If the original potential
 is outside $\mathcal A$, Section~\ref{sec:lower} excludes a bounded lower-energy sequence.
 
-Finally the production of each smooth entropy for $u\in\mathcal A$ is bounded by a constant
+Finally the production of each test entropy for $u\in\mathcal A$ is bounded by a constant
 times $\lambda$ by passage from this recovery, and its jump density was identified in
-Section~\ref{sec:lower}. This proves concentration and completes the proof of Theorem~\ref{thm:limit}.\hfill$\square$
+Section~\ref{sec:lower}. The identity extends to $C^{1,1}$ fluxes.
+Mollify their Lipschitz coefficients in arclength and correct
+$\int a JP'\,ds=0$ by adding multiples of two fixed smooth bumps
+near nonparallel tangents. Their moment vectors are independent
+for small supports, so the multipliers tend to zero. The fluxes converge
+uniformly with uniformly bounded coefficient Lipschitz constants, so
+\eqref{eq:flux} gives domination by $C\lambda$ on the jump set.
+Pass to the limit on both sides. Applying the two-sided normal jump
+bound to $\Psi_1,\Psi_2$ now proves the measure comparison in
+Theorem~\ref{thm:limit}.\hfill$\square$
 
-\section{A lattice with lower cost than a flat layer}\label{sec:lattice}
+\section{Reversals and a row of cones}\label{sec:lattice}
 
-We now prove Theorem~\ref{thm:strict}. The diamond pattern of Jin and
-Kohn~\cite[Section~4]{JK}, discussed in \cite[Section~1.5]{LLP}
-and \cite[Section~6]{IM}, uses several constant states. Here the states
-along a seam vary continuously with height. For the circle, a row of
-distance cones and a single flat reversal give the same total
-one-dimensional wall cost. The perturbation preserves the equality of
-the two axial radii. It changes both the price along each seam and the
-height at which a given slope occurs. We retain both variations.
+The diamond of Jin and Kohn~\cite[Section~4]{JK} uses several
+constant states. The cross-tie comparison of Ignat and
+Moser~\cite[Section~6]{IM} also uses circular fans. Here we use
+a whole row of point sources for the dual distance, including for
+wells with equal axial radii. The states along each seam vary
+continuously with height.
 
-\subsection{The seam and its height parameter}
-Take
+\subsection{The price of a seam}
+For the row construction suppose $K$ is smooth and invariant under
+reflection in both coordinate axes,
+with upper vertex $(0,R)$. Write $(X_*(y),y)$ for its right branch
+at height $0\le y<R$. In one period of
 \[
-\begin{gathered}
- F_\delta(x,y)^4=(x^2+y^2)^2+\delta(x^4-6x^2y^2+y^4),\\
- R=(1+\delta)^{-1/4},\qquad k=\frac{8\delta}{1+\delta}.
-\end{gathered}
+ L(X,Y)=\min_{j\in\mathbb Z}\dual(X-j,Y)
 \]
+the central cone is active for $|X|\le1/2$, by convexity and symmetry.
+At $X=1/2$, $Y\ge0$, the two states are $(\pm X_*(y),y)$, where
+$2Y=-X_*'(y)$ by the outer normal to $K$. This parameter increases
+from zero to infinity. The two half-seams together have total
+one-dimensional price
+\[
+ I=\int_0^R 4\left(\int_0^{X_*(y)} W(s,y)\,ds\right)(-X_*''(y))\,dy .
+\]
+We claim $g_P(-Re_2,Re_2)\le I$, including the exact affine end
+conditions. We first compute two consequences, then prove the claim.
 
-In this section $k$ denotes this perturbation parameter. The dimensionless squared norm is
-$f_k(s,b)=F_\delta(Rs,Rb)^2=\sqrt{(s^2+b^2)^2-ks^2b^2}$.
-For $|k|\le1/100$ the unit curve is smooth and strictly positively curved. Its scaled
-radial function is $r=(1-k z)^{-1/4}$, $z=(1-\cos4\theta)/8$. Here $0\le z\le1/4$,
-$|z'|\le1/2$, $|z''|\le2$, so $1+((\log r)')^2-(\log r)''>0$. Indeed, with $a=1-|k|/4$,
+\subsection{A calibration and a shear for ellipses}
+We prove Theorem~\ref{thm:ellipse}. Given any matrix $C$ in the
+definition of $\ell_M(n)$, there is a polynomial flux $H$ with
 \[
- |(\log r)''|\le\frac{|k|}{4}\left(\frac{2}{a}
-              +\frac{|k|}{4a^2}\right)<1 .
+ \operatorname{sym}DH=2W C .
 \]
-Positive curvature of the radial graph and central symmetry give the
-asserted norm. On the vertical axis $F_\delta(0,s)=|s|/R$, so the cost
-of every one-dimensional connection is at least
-$2\int_{-R}^R(1-s^2/R^2)\,ds=8R/3$.
+Indeed work in an eigenframe of $C$, with diagonal entries
+$\alpha,-\beta$. Integrate the two diagonal entries of $2WC$
+in their respective variables. The sum of the cross derivatives
+then has mixed derivative
+$2\alpha W_{22}-2\beta W_{11}=0$ by $\operatorname{tr}(BC)=0$.
+Cancel its two single-variable terms by the free integration functions.
+The flux identity and the pointwise inequality in this frame give
+\[
+ \int_S\operatorname{div}H(Dv)=(n\cdot Cn)g_1,\qquad
+ (C:D^2v)^2\le |D^2v|_{\rm Fr}^2-2\alpha\beta\det D^2v .
+\]
+The first equality follows by flux integration at the two affine ends
+and cancellation at the lateral sides. For the inequality subtract
+the square from the right side. The coefficients of $v_{11}^2$,
+$v_{22}^2$ and $v_{12}^2$ are $1-\alpha^2$, $1-\beta^2$ and
+$2(1+\alpha\beta)$. In the chord frame
+\[
+ \det D^2v=\partial_\tau(v_\tau v_{nn})-\partial_n(v_\tau v_{\tau n})
+\]
+integrates to zero by periodicity and the exact affine ends.
+Cauchy--Schwarz thus gives
+$(n\cdot Cn)g_1\le 2\|W(Dv)\|_2\|D^2v\|_2\le E_h(v;S)$.
+This is a constant-coefficient calibration (cf.~\cite[Corollary~5]{IM},
+with a different normalization). The admissible matrix
+\[
+ C=\min(1,c_*/a)\,n\otimes n-\min(1,a/c_*)\,\tau\otimes\tau
+\]
+gives the first bound. In particular for the circle
+$g_P=g_1=|p_+-p_-|^3/3$ on every chord.
 
-Write $x=x_k(b)>0$ for the right branch $f_k(x,b)=1$, $0\le b<1$. The periodic eikonal potential
+For a diagonal well in the statement, put $y=Rb$. The branch is
+$X_*(Rb)=S_1\sqrt{1-b^2}$, so the price per unit length is
+$(8S_1/3)(1-b^2)^{3/2}$ and the combined height element is
+$(S_1/R)(1-b^2)^{-3/2}\,db$. Hence $I=8S_1^2/(3R)$.
+Taking the cheaper of the row and the flat profile matches the
+lower bound.
+
+For an oblique reversal use coordinates $(X,Y)$ along $(\tau,n)$.
+Set $\gamma=d_*/c_*$, $D_0=1+\gamma^2$ and
 \[
- L(X,Y)=\min_{j\in\mathbb{Z}}\dual(X-j,Y)
+ S_1^2=c_*/\det M,\qquad R^2=1/c_* .
 \]
-equals the central cone on $|X|\le1/2$ by the two reflections and convexity. Each source
-has integrable Hessian $O(1/r)$ and no line cost. On the seam $X=1/2$, $Y\ge0$, the states
-are $R(\pm x,b)$. The outward normal of the right branch gives $2Y=-x_k'(b)$, increasing
-from zero to infinity. The one-dimensional cost per unit seam length is $RP(b)$, where
+If $v(X,Y)=V(X-\gamma Y,Y)$, completing the square gives
+$F(Dv)^2=V_X^2/S_1^2+V_Y^2/R^2$ at the sheared point. The shear
+preserves periods, areas and the prescribed ends. In the row tests
+$V_\varepsilon$ for this diagonal well constructed below,
 \[
- P(b)=4\int_0^{x_k(b)}(1-f_k(s,b))\,ds .
+ \varepsilon\int_S\left(|(V_\varepsilon)_{XY}|^2+
+                          |(V_\varepsilon)_{YY}|^2\right)\longrightarrow0 .
 \]
-The upper half-seam has height element
-$-x_k''(b)\,db/2$.
-Reflection gives the same integral for the lower half. Hence the sum of
-the one-dimensional wall costs in a period is
+Thus in the bending term only $(V_\varepsilon)_{XX}$ matters,
+by Cauchy--Schwarz and bounded energy. Its coefficient matrix
+after shearing is $(\tau-\gamma n)\otimes(\tau-\gamma n)$ of
+Frobenius norm $D_0$. With $h=\varepsilon/D_0$ the resulting
+energy is $D_0$ times the diagonal energy up to $o(1)$.
+Dividing the upper bound $D_0 I$ by $8R/3$ gives
+$(c_*^2+d_*^2)/\det M$.
+
+Finally $m=(\tau-\gamma n)/\sqrt{D_0}$. Under the stated condition
+on $m$, set
+\[
+ b_*=\frac{m\cdot Bm}{Jm\cdot B Jm}\le1,\qquad
+ C=b_* Jm\otimes Jm-m\otimes m .
+\]
+This matrix is admissible. Since $Jm\cdot B Jm=1/(c_* D_0)$
+and $\operatorname{tr} B=(a+c_*)/\det M$, we obtain
+\[
+ n\cdot Cn=\frac{b_*-\gamma^2}{D_0}
+         =c_*\operatorname{tr}B-1=\frac{c_*^2+d_*^2}{\det M}.
+\]
+This proves the matching bound.
+
+To see the sector description, $m$ is parallel to
+$(r\cos\theta,-\sin\theta)$ and the row ratio is
+$r^{-1}\sin^2\theta+r\cos^2\theta$. In the intermediate sector
+write an admissible $C$ in principal coordinates as
+$\left(\begin{smallmatrix}-q&s\\s&rq\end{smallmatrix}\right)$.
+Positivity of $I_2\pm C$ gives
+\[
+ s^2\le (1-|q|)(1+r|q|),\qquad
+ |s|\le 1-(1-r)|q|/2 .
+\]
+For $r\le\tan\theta\le1$ one has
+$|r\cos^2\theta-\sin^2\theta|\le(1-r)\sin\theta\cos\theta$
+by factoring the two quadratic inequalities in $\tan\theta$.
+Thus $n\cdot Cn\le\sin(2\theta)$, with equality at $q=0$, $s=1$.
+The row ratio is below one exactly for $\tan\theta<\sqrt r$.
+\hfill$\square$
+
+\subsection{The quartic family}
+For the norm in Theorem~\ref{thm:strict} the radial function is
+$r=(1+\delta\cos4\theta)^{-1/4}$. The curvature has the sign of
+\[
+ 1+((\log r)')^2-(\log r)''
+ =\frac{1-2\delta\cos4\theta-3\delta^2}{(1+\delta\cos4\theta)^2}.
+\]
+For $|\delta|<1$ the numerator has minimum
+$(1+|\delta|)(1-3|\delta|)$. For $|\delta|\ge1$ the defining
+quartic fails strict positivity. This proves the stated range, and
+rotation through $\pi/4$ interchanges the two signs of $\delta$.
+
+Write $k=8\delta/(1+\delta)$ in this section, and put
+\[
+ f_k(s,b)=F_\delta(Rs,Rb)^2=\sqrt{(s^2+b^2)^2-ks^2b^2}.
+\]
+The flat price is $2\int_{-R}^R(1-s^2/R^2)\,ds=8R/3$.
+For $x=x_k(b)=X_*(Rb)/R$ we have $f_k(x,b)=1$. Thus, with
+$P(b)=4\int_0^x(1-f_k(s,b))\,ds$, the price of the row is
 \begin{equation}\label{eq:seam}
  I/R=\int_0^1 P(b)(-x_k''(b))\,db
      =\int_0^1 P'(b)x_k'(b)\,db .
 \end{equation}
-Here $x\asymp\sqrt{1-b^2}$, $|x'|=O(1/x)$ and $P=O(x^3)$ by chord convexity, justifying the
-endpoint terms. This is a cost of a competitor. We do not assert that each of its seams
-uses the optimal two-dimensional price.
+Here $x\asymp\sqrt{1-b^2}$, $|x'|=O(1/x)$ and $P=O(x^3)$ by
+curvature and chord convexity. These estimates justify the endpoint
+terms. We use only the one-dimensional price on the seams.
 
 \subsection{Seam profiles and exact affine ends}
 
@@ -2080,7 +2466,7 @@ surrounding annulus the Hessian is $O(1/r_*)$ and $W=O(\varepsilon^2/r_*^2)$ at 
 distance $r_*$, so the cost is $O_T(\varepsilon|\log \varepsilon|+\varepsilon)$.
 
 For a frozen height $Y$ the infimum of the inner integral over smooth compactly supported
-functions of $z$, allowing $C$ to grow, is the one-dimensional price $RP(|f'(Y)|/R)$.
+functions of $z$, allowing $C$ to grow, is the one-dimensional price of the chord at height $f'(Y)$.
 Indeed truncate the descending optimal slope between $a$ and $-a$ as in
 Section~\ref{sec:collar} and translate to align the two affine constants. Smoothing a
 compact perturbation if necessary gives the same infimum.
@@ -2136,7 +2522,14 @@ Both the value and the full gradient now agree exactly with the two planes beyon
 First let $\varepsilon\to0$ at fixed $T$ and fixed finite profile interpolation, then send
 the profile error to zero and $T\to\infty$. These are admissible periodic tests after
 smoothing as in Section~\ref{sec:collar}. This proves $g_P\le I$ with both additive
-constants fixed. More generally the cutoff estimate suffices for $\varepsilon H^3\to\infty$,
+constants fixed. It also proves the derivative estimate used in the
+shear argument. At fixed $T$ the scaled Hessian on the corrected
+strip has only a horizontal entry in the limit. The remaining bounded
+region, including the tips, has vanishing bending cost. The two
+tails contribute at most $C/T+o(1)$ to the bending cost. A diagonal
+choice with $T\uparrow\infty$ gives the assertion.
+
+More generally the cutoff estimate suffices for $\varepsilon H^3\to\infty$,
 and $\varepsilon H\to0$ also keeps the end height vanishing when scaling lengths by
 $\varepsilon$.
 
@@ -2184,41 +2577,357 @@ In particular,
 The identity for $B_0$ follows by expanding $(1-b^2/(z^2X^2+b^2))^2$. The angular moment
 uses the primitive $\sin\theta-\sin^3\theta/3$. The flat price is $8R/3$, so the derivative
 of the ratio to the flat price is $3/8$ times the derivative in \eqref{eq:derivative}.
-We bound the remainder uniformly to quantify the range of strict saving.
 
-For an explicit bound, $y=x^2$ satisfies $(y+b^2)^2-kyb^2=1$ and $\partial_k\log
-y=b^2/(2(y+b^2)-kb^2)\le1$ for $|k|\le1/100$. Hence $|\partial_k A|,|\partial_k B|\le1/4$.
+\subsection{The sign throughout the positive-curvature range}
 
-Put $\sigma=1/100$. With $A,B$ fixed the first factor in \eqref{eq:reduced}
-differs from $1+k(1/2-A)$ by at most $k^2/[4(1-\sigma/2)]<k^2$ for
-$0<|k|\le\sigma$, by the geometric remainder. For the second, set
-$t=kB(1-B)$. The second derivative of $(1-t)^{-1/2}$ is below one
-on $|t|\le1/400$. Multiplying its linear expansion by $1-kB/2$ gives
-$1-kB^2/2$ with error bounded by
-$( (1+\sigma/2)/32+1/16 )k^2\le k^2$. The two linear
-coefficients have absolute value at most $1/2$. Each varies from its
-value at zero by at most $|k|/4$. The product of the two increments
-from one is bounded by $(1/2+\sigma)^2 k^2$. Hence
+To control the moving endpoint for large perturbations use the slope
+$t=x/b$ rather than $b$. Set
+\[
+ a_*=1-k/2,\quad D(t)=(1+2a_*t^2+t^4)^{1/2},\quad
+ z=\frac{-k}{4-k},\quad r_t=\frac{1-t^2}{1+t^2}.
+\]
+Thus $b=D(t)^{-1/2}$, $x=tb$,
+$dx/dt=(1+a_*t^2)D(t)^{-5/2}$ and
+\[
+ -P'(b)=8b^2\int_0^t\frac{1+a_*s^2}{D(s)}\,ds .
+\]
+Since
+$D(t)^2=(1+t^2)^2(1-zr_t^2)/(1-z)$, \eqref{eq:seam} becomes
 \[
  \begin{aligned}
- \left|\frac I R-\frac83-\left(2\pi-\frac{92}{15}\right)k\right|
- &\le \frac83\left(2+(1/2+\sigma)^2+\frac14+\frac14\right)k^2\\
- &\le 7.361\,k^2 .
+ \frac{I}{8R}&=(1-z)^{1/4}\mathcal M
+ \left[\frac{(1-zr_t)(1-zr_s)}
+ {(1-zr_t^2)^{7/4}(1-zr_s^2)^{1/2}}\right],\\
+ \mathcal M[H]&=\int_0^\infty\int_0^t
+       \frac{H(t,s)}{(1+t^2)^{5/2}}\,ds\,dt .
  \end{aligned}
 \]
-The elementary bound $\pi>3.1415926$ follows, for instance, by using
-the alternating arctangent series through sixteen terms and its next
-term in $\pi=16\arctan(1/5)-4\arctan(1/239)$. Thus
-$2\pi-92/15>0.149$. For $-1/100\le k<0$, equivalently
-$-1/801\le\delta=k/(8-k)<0$, we obtain
+In particular $\mathcal M[1]=1/3$. Write
 \[
- \frac{8R/3-I}{R}>(0.149-7.361|k|)|k|>\frac{3}{40}|k|.
+ \frac{8/3-I/R}{8(1-z)^{1/4}}=\sum_{n\ge1}d_n z^n .
 \]
-At $k=-1/10000$, or $\delta=-1/80001$, the middle expression
-is $0.00001482639>0.0000147$.
-Together with $g_P\le I$ this proves Theorem~\ref{thm:strict}.
-The strict comparison uses the upper bound from this particular
-lattice. It does not require optimality of any of its seams.\hfill$\square$
+For $|z|\le1/2$ the series is absolutely convergent. We show
+\[
+ d_1=\pi-46/15,\qquad
+ \left|\sum_{n\ge2}d_n z^n\right|\le 0.045\,z^2 .
+\]
+
+Here are the rational details of the estimate. Put $C_0(a)=1$,
+$C_{j+1}(a)=(a+j)C_j(a)/(j+1)$ and
+$C_{-1}(a)=0$. For $i\ge0$ set
+$T_i(a,r)=C_i(a)r^{2i}-C_{i-1}(a)r^{2i-1}$, omitting the
+second term for $i=0$. Then
+\[
+ d_n=\tfrac13 C_n(1/4)
+ -\sum_{i=0}^n\mathcal M[T_i(7/4,r_t)T_{n-i}(1/2,r_s)] .
+\]
+For clarity we give the full recurrence for evaluating this finite sum.
+Expand $r_t=2/(1+t^2)-1$ and likewise for $r_s$.
+The moments $M_{ij}=\mathcal M[(1+t^2)^{-i}(1+s^2)^{-j}]$
+are determined by
+\[
+\begin{aligned}
+ M_{i0}&=1/(2i+3),\qquad M_{-1,1}=\pi/2-1,\\
+ (2i+3)M_{i1}&=(2i+2)M_{i-1,1}-1/(2i+3),\\
+ (2j-2)M_{ij}&=(2j-3)M_{i,j-1}+1/(2i+2j+1)\quad(j\ge2).
+\end{aligned}
+\]
+For $j=1$ integrate $\theta\cos^{2i+3}\theta$ by parts after
+$t=\tan\theta$. For $j\ge2$ integrate the derivative of
+$s(1+s^2)^{1-j}$ in the inner integral.
+Substitution gives the following bounds, with rounding outwards.
+All entries can be checked using rational pairs for $1,\pi$,
+substituting $3.1415926<\pi<3.1415927$ only at the end
+(by sixteen terms and the next term of the alternating series in
+$16\arctan(1/5)-4\arctan(1/239)$).
+\[
+\begin{array}{c|rrrrrr}
+ n&1&2&3&4\text{--}6&7\text{--}10&11\text{--}15\\ \hline
+ 10^3 d_n\text{ (lower)} &74.9&-3&-25&-41&-44&-44\\
+ 10^3 d_n\text{ (upper)} &75&-2&-24&-33&-41&-42
+\end{array}
+\]
+For example $d_2=49\pi/40-1733/450$.
+Since $|r_t|,|r_s|\le1$, the numerator is majorized
+coefficientwise in absolute value by $(1+z)^2$ and the two
+denominators after inversion by $(1-z)^{-9/4}$ together.
+Thus $|d_n|\le(5/3)C_n(9/4)$, using monotonicity of $C_n(9/4)$.
+It follows that
+\[
+ \sum_{n\ge16}|d_n|\,2^{2-n}
+ \le\frac{5 C_{16}(9/4)}{3\cdot 2^{14}}
+       \left(1-\frac{16+9/4}{34}\right)^{-1}<0.007 .
+\]
+The previous terms from $n=2$ contribute at most
+$0.003+0.025/2+0.044/2$. This gives the stated remainder.
+
+Put $D_*(z)=\sum_{n\ge1}d_n z^{n-1}$. For $-4<k<0$ we have
+$0<z<1/2$, and
+\[
+ \mathcal S(k)=2(1-z)^{5/4}D_*(z)
+ \ge 2(1-z)^{5/4}(d_1-0.045z)
+ >\tfrac45(0.0749-0.045/2)>1/24 .
+\]
+This also holds at $z=1/2$ by the same estimates. In fact the first
+expression decreases strictly in $z$. To see this, discard the negative
+contributions of degrees $2$ through $15$ in the original series.
+For $n\ge16$ the factor $(1-z)z^{n-2}$ is increasing on $[0,1/2]$.
+The preceding geometric majorant with ratio $\rho=(16+9/4)/34$
+therefore gives
+\[
+ (1-z)D_*'(z)
+ \le \tfrac12\sum_{n\ge16}(n-1)|d_n|\,2^{2-n}
+ <\frac{0.007}{2}\left(15+\frac{\rho}{1-\rho}\right)
+ <0.057<\tfrac54 D_*(z).
+\]
+Thus $\mathcal S$ increases strictly in $k$. Its endpoint values are
+$2^{-1/4}D_*(1/2)$ and $2d_1$. At $k=-1/100$ we have $z=1/401$,
+so $2(1-5z/4)(0.0749-0.045z)>0.149$ gives the local bound.
+
+For $|k|\le1/100$, $|z|\le |k|/3$ and
+$|(1-z)^{5/4}-1|\le2|z|$. Hence
+\[
+ \left|I/R-8/3-(2\pi-92/15)k\right|
+ \le 2|k|(2\cdot0.075+2\cdot0.045)|z|\le k^2/6 .
+\]
+Since $\delta=k/(8-k)$, this proves
+Theorem~\ref{thm:strict}.\hfill$\square$
+
+\section{Rigidity near the circle}\label{sec:near}
+
+We prove Theorem~\ref{thm:near}. Dilation of the well by $a>0$
+multiplies both prices by $a$, as is seen by replacing $(v,h)$ by
+$(av,h/a)$. Work with the normalized radial function $1+f$ and
+abbreviate $u_*,d_*$ to $u,d$ in this section. All constants below
+are absolute for sufficiently small $d$.
+
+\subsection{The row without reflection symmetry}
+
+Let the vertical direction $n$ have angle $\beta$ and use the horizontal
+direction $\tau=-Jn$. Write $D_0=\dual$ in these coordinates. At height
+$t$ the seam of the row between the sources $0$ and $\tau$ has
+abscissa $X(t)$ determined by
+\[
+ D_0(X,t)=D_0(X-1,t).
+\]
+Indeed $D_0(\cdot,t)$ decreases to its minimum and then increases,
+strictly on either side, so the two arguments straddle the minimum
+and all other sources cost more. For $t\ne0$ use strict convexity
+along this line, and for $t=0$ use $X(0)=1/2$. Put
+\[
+ p_+=\nabla D_0(X,t),\quad p_-=\nabla D_0(X-1,t),\quad
+ \Delta=p_+-p_-,\qquad \Delta_1>0 .
+\]
+The implicit function theorem gives $X'=-\Delta_2/\Delta_1$.
+Thus the total flat cost on the seam is
+\[
+ I_\beta=\int_{\mathbb R} 2\,\frac{|\Delta|^2}{\Delta_1}
+      \int_0^1 W((1-s)p_-+s p_+)\,ds\,dt.
+\]
+The reversal at $\pm(1+f(\beta))n$ has $g_P\le I_\beta$.
+Indeed on $Q$ use distance to the row of sources $j\tau/N$.
+This converges uniformly to $(1+f(\beta))|t|$ by comparison with
+distance to the full line. Indeed the horizontal displacement from
+any active source differs by at most $1/N$ from the minimizer of
+$D_0(\cdot,t)$, by monotonicity on either side. For $t\ne0$ the
+gradient at this minimizer is $\operatorname{sgn}(t)(1+f(\beta))n$.
+The cone Hessian bound gives gradient error at most
+$C\min(1,1/(N|t|))$ a.e., hence strong convergence.
+For each $N$ the gradient is BV on the square by integrability of
+the cone Hessians and the finitely many $C^2$ seams. At each height the square
+spans $N$ periods, so its integrated jump price is at most $I_\beta$
+by $g_P\le g_1$ on the seams and scaling. Lower semicontinuity of
+the limit in Theorem~\ref{thm:limit}, applied to this sequence and
+the limiting fold, gives the assertion. This use of the limit avoids
+constructing profiles along curved seams.
+
+For a scalar function $G$ and endpoints $a_-,a_+$ write
+\[
+ R(G;a)=\int_0^1 G((1-s)a_-+sa_+)\,ds
+              -\tfrac12(G(a_-)+G(a_+)).
+\]
+Set $G(q)=|q|^2-F(q)^2$ and $G_1(q)=2|q|^2 f(\arg q)$, where the
+angle is in the original fixed frame. Extend by zero at zero.
+Since both states lie on the well, the inner integral above equals
+$|\Delta|^2/6+R(G;p)$.
+
+By central symmetry we may double the integral over $t>0$.
+Use $t=\tfrac12\tan\theta$, $b=\cos\theta$, $y=\sin\theta$,
+$0\le\theta<\pi/2$, and put
+\[
+ w_\pm=(\pm b,y),\qquad
+ v_\pm=w_\pm+\sigma\tau,\qquad \sigma=2b(X-1/2).
+\]
+Then $D_0(v_+)=D_0(v_-)$, $p_\pm=\nabla D_0(v_\pm)$, and
+\[
+ I_\beta=\int_0^{\pi/2}
+ \left(\frac{|\Delta|^4}{3\Delta_1}
+     +2\frac{|\Delta|^2}{\Delta_1}R(G;p)\right)\frac{d\theta}{b^2}.
+\]
+
+\subsection{An averaged first variation}
+
+We claim that, with $\|\cdot\|_1$ denoting the normalized integral
+in $\beta$,
+\[
+ \left\|I_\beta-\tfrac83(1+f(\beta))-\mathcal L f(\beta)\right\|_1
+ \le Cud\big(1+\log(d/u)\big),
+\]
+where
+\[
+ \begin{aligned}
+ \mathcal L f(\beta)&=4\int_0^{\pi/2}Q_0(s)
+     \big(f(\beta+s)+f(\beta-s)-2f(\beta)\big)\,ds,\\
+ Q_0(s)&=2\sin s-\frac{2+\sin s}{(1+\sin s)^2}.
+ \end{aligned}
+\]
+We keep track of the average because the linear gain can be small
+for perturbations concentrated in a narrow angular interval.
+
+Write $e=|f|+|f'|$, $Z=\|e\|_2^2\le Cud$ by integration by parts.
+On the unit circle, identifying a point $w$ with its angle,
+\[
+ |\nabla D_0(w)-w|\le Ce(w),\qquad
+ D_0(w)=1+f(w)+O(e(w)^2).
+\]
+In fact the maximizing angle $\gamma$ at angle $\omega$ satisfies
+$\tan(\gamma-\omega)=f'(\gamma)/(1+f(\gamma))$ near $\omega$,
+so $|\gamma-\omega|\le C|f'(\omega)|$. Differentiating this relation
+also gives $\|D_0-|\cdot|\|_{C^2}\le Cd$ on $1/2\le |q|\le2$.
+
+With primes on $\sigma$ denoting $\theta$ derivatives put
+$A=e(w_+)+e(w_-)+|\sigma|$. Uniformly in $\theta$,
+\[
+ \begin{gathered}
+ A\le Cd,\qquad \|A\|_2\le C\sqrt Z,\qquad
+ |p_\pm-w_\pm|\le CA,\qquad |\Delta-2b\tau|\le C\min(A,bd),\\
+ |\sigma'|\le C\min(d,A/b).
+ \end{gathered}
+\]
+Indeed the derivative in $\sigma$ of $D_0(v_+)-D_0(v_-)$ is
+comparable to $b$ for small $|\sigma|$. For $b\le1/2$ divide by $2b$
+and use the average of $\partial_1D_0$ over the horizontal interval.
+This average is $C^1$-close within $Cd$ to its Euclidean counterpart
+as a function of $\sigma,\theta$, with derivative in $\sigma$ bounded
+below. For $b\ge1/2$ the endpoints suffice. This proves the small
+root bound, $|\sigma'|\le Cd$, and the $Cbd$ bound for the gradient
+difference error, using the Hessian along the interval for small $b$.
+Also $|\sigma|$ is bounded by $C/b$ times the integral of $e$ along
+the shorter arc between $w_\pm$, by the tangential derivative of
+$D_0$ at unit vectors. Its length is at most $\pi b$, giving the
+$L^2$ estimate by translation in $\beta$. Finally differentiate the
+equality of costs, using $w_\pm\cdot w_\pm'=0$, to get the $CA/b$
+bound for $|\sigma'|$.
+
+Consequently, up to an error of $L^1$ norm at most
+$Cud(1+\log(d/u))$,
+\[
+ I_\beta-\tfrac83=
+ 4\int_0^{\pi/2}\left(\Delta_1-2b+\frac{R(G_1;w)}{b}\right)\,d\theta .
+\]
+Here are details of the error at the nearly coincident endpoints.
+Taylor expansion of $|\Delta|^4/(3\Delta_1)$ at $2b\tau$ gives
+$8b^3/3+4b^2(\Delta_1-2b)$ with error at most
+$Cb\min(A^2,b^2d^2)$. Also $|\Delta|^2/\Delta_1=2b+O(\min(A,bd))$.
+On bounded sets the gradient Lipschitz constants of $G$ and $G-G_1$
+are $O(d)$ and $O(d^2)$ by their polar formulas. In particular
+\[
+ |R(G;p)|\le Cb^2d,\qquad
+ |R(G;p)-R(G_1;w)|\le Cbd^2 .
+\]
+For the second estimate move the endpoints from $w$ to $p$.
+Differentiating $R$ along this interpolation subtracts endpoint
+gradients from gradients on the chord, giving $Cbd$ times the
+endpoint movement $O(d)$. The change of integrand at $w$ costs
+$Cb^2d^2$.
+
+We also have
+\[
+ \|R(G;p)\|_2\le Cb\sqrt Z,\qquad
+ \|R(G;p)-R(G_1;w)\|_1\le CZ .
+\]
+Indeed at each fixed fraction of the unperturbed chord the point
+$q$ rotates with $\beta$. Thus $\|\nabla G(q)\|_2\le C\sqrt Z$
+and $\|(G-G_1)(q)\|_1\le CZ$, by the polar formulas, including
+$q=0$. The first bound persists on interpolated chords by the
+gradient Lipschitz bound and $\|A\|_2\le C\sqrt Z$. Integrate the
+gradient along the chord for the first estimate and use
+Cauchy--Schwarz against the endpoint movement for the second.
+After division by $b^2$ the combined error is therefore bounded in
+$L^1$ by $C\min(d^2,Z/b)$. Split at $b=u/(2d)$ to get the claimed
+integrated bound.
+
+To eliminate the motion of the seam put $H=D_0(v_+)+D_0(v_-)$ and
+$P_1=(p_++p_-)\cdot\tau$. Euler's identity and differentiation give
+\[
+ \Delta_1=bH-yH'+(y\sigma'-b\sigma)P_1,\qquad
+ H=2+f(w_+)+f(w_-)+O(A^2).
+\]
+The terms linear in $\sigma$ in the second formula cancel.
+Since $|P_1|\le CA$, the last term in the first identity has the
+same $C\min(d^2,Z/b)$ bound in $L^1$. Integrating $-yH'$ by parts
+now gives, with $F_0=f(w_+)+f(w_-)$ and the same integrated error,
+\[
+ I_\beta-\tfrac83=
+ 4\int_0^{\pi/2}\left(2b F_0+\frac{R(G_1;w)}{b}\right)d\theta
+       -8f(\beta).
+\]
+At the upper endpoint the divided difference equation becomes
+$\partial_1D_0(\sigma,1)=0$, so in fact $H=2(1+f(\beta))$ by duality.
+
+The linear expression on the right sends a constant $a$ to $8a/3$
+by direct integration. Subtract $f(\beta)$ from $f$ while computing
+it, so we may suppose $f(\beta)=0$. Then
+\[
+ R(G_1;w)=b^{-1}\int_{-b}^b (x^2+y^2) f(\arg(x\tau+yn))\,dx-F_0.
+\]
+Use $dy=b\,d\theta$ and polar coordinates on the upper half-disk.
+The radial integral at angle $\theta$ from either horizontal ray is
+\[
+ \int_0^1\frac{\rho^3\,d\rho}{(1-\rho^2\sin^2\theta)^{3/2}}
+   =\frac{1}{b(1+b)^2}.
+\]
+The separated terms are integrable since $f(\beta)=0$. The coefficient
+of $4F_0$ is $2b-1/b+1/(b(1+b)^2)=Q_0(\pi/2-\theta)$.
+Restoring the subtracted constant gives the asserted first variation.
+Using just the pointwise $Cd^2$ bounds throughout also gives a uniform
+$O(d^2)$ remainder, useful for a fixed direction of perturbation.
+
+\subsection{A direction of strict improvement}
+
+We have $\int_0^{\pi/2}Q_0=1/3$ by the half-angle substitution,
+$Q_0'(0)=5$, $Q_0'(\pi/2)=0$, and $Q_0''<0$ in the interior.
+Thus for each integer $j\ge1$,
+\[
+ \int_0^{\pi/2}Q_0(s)\cos(2js)\,ds
+ =\frac{-5-\int_0^{\pi/2}Q_0''(s)\cos(2js)\,ds}{4j^2}<0 .
+\]
+These coefficients are $O(j^{-2})$. Since $f$ is $\pi$-periodic
+with mean zero, all its modes have multipliers at most $-8/3$
+under $\mathcal L$. In particular
+$\sup_j|\widehat f(j)|\le(3/8)\|\mathcal L f\|_1$.
+The multipliers of $\mathcal L+(8/3)\operatorname{Id}$ on these modes
+are summable, so its value on $f$ has sup norm at most
+$C\|\mathcal L f\|_1$. Hence $u\le C\|\mathcal L f\|_1$.
+
+For comparison, the multipliers at frequencies two and four are
+$-32/3$ and $-32(2\pi-92/15)$ respectively. Indeed take the vertical
+axis as angular origin. The ellipse with $R=1+\lambda$ and
+$S_1=1-\lambda$ has radial variation $\cos(2s)$, and the quartic
+with $\delta=-4\lambda$ has variation $\cos(4s)$. Use the row price
+$8S_1^2/(3R)$ and \eqref{eq:derivative} to differentiate the excess
+over $8R/3$, with $k'(0)=-32$ in the latter case. Normalizing the mean
+radius changes neither first variation.
+
+The mean of $\mathcal L f$ vanishes, so its negative part has integral
+at least $cu$. The error in the first variation is less than half
+this amount under the hypothesis with $c_0$ small enough. Thus some
+$\beta$ has $I_\beta\le \tfrac83(1+f(\beta))-c_1u$, as required.
+Finally if $B=\|f\|_{C^{2,\alpha}}$, convolution at scale $\ell\le1$
+gives $d\le C(B\ell^\alpha+u\ell^{-3})$ by differentiating the kernel
+up to twice. Taking $\ell=(u/B)^{1/(3+\alpha)}$ shows that
+$d(1+\log(d/u))\le C_\alpha B$. This proves the neighborhood
+assertion.\hfill$\square$
 
 \section{Finite energy and infinite local variation}\label{sec:example}
 
@@ -2227,7 +2936,7 @@ lozenges to construct a Euclidean example in $AG_e$ with a gradient
 outside $BV_{\rm loc}$. For the anisotropic well we use
 distance to a countable set. The jumps alone will have infinite total
 variation near one point, while their cubes are summable.
-Take $F_\delta$ with $\delta=-1/80001$ on $O=(-1,1)^2$. On the positive horizontal axis
+Fix any $F$ as in Theorem~\ref{thm:limit} and let $O=(-1,1)^2$. On the positive horizontal axis
 place consecutive blocks from right to left, accumulating at zero. Block $j\ge1$ has $2^j$
 equal gaps of length $l_j=2^{-j}/(8j^2)$. More explicitly, put
 \[
@@ -2237,22 +2946,40 @@ equal gaps of length $l_j=2^{-j}/(8j^2)$. More explicitly, put
 Take $Z\times\{0\}$ as the set of sources. Its total span is $\sum_{j\ge1}1/(8j^2)<1/4$.
 Let $u(x,t)=\min_{a\in Z}\dual(x-a,t)$.
 
-By the two reflections and strict convexity the cells are separated by vertical lines at
-the gap midpoints. Across a gap of length $l$ the jump size at height $t$ is
+Without reflection symmetry the bisectors need not be vertical.
+Choose $\alpha$ minimizing $\dual(x,1)$ over $x$. At height $t$
+the function $D_t(x)=\dual(x,t)$ decreases up to $\alpha t$ and
+then increases, by homogeneity and symmetry. For a gap $(a,a+l)$
+the seam has abscissa $a+X_l(t)$, where
 \[
- 2|\partial_1\dual(l/2,t)|\asymp\min(1,l/|t|).
+ D_t(X_l(t))=D_t(X_l(t)-l),\qquad
+ \alpha t<X_l(t)<\alpha t+l .
 \]
-This follows by homogeneity, Taylor expansion at $(0,\pm1)$ with positive transverse
-Hessian, and compactness in the remaining directions. Thus the integral of the cube along
+Strict convexity for $t\ne0$ gives uniqueness, and $X_l(0)=l/2$.
+Monotonicity on each side of the minimum excludes all other sources.
+The jump $w$ is the difference of the two cone gradients. Uniformly,
+\[
+ |w_1|\asymp |w|\asymp \min\{1,l/|t|\}.
+\]
+Indeed on scaling $l$ to one, $w_1$ never vanishes by strict
+monotonicity of the first derivative for $t\ne0$ and the opposite
+slopes at zero. Use compactness for bounded heights. For large
+$|t|$ integrate the horizontal derivative of the gradient along the
+unit interval. The Hessian is $O(1/|t|)$ and its horizontal entry
+is bounded below by $c/|t|$ by positive curvature at the two limiting
+directions. Implicit differentiation gives $|X_l'|=|w_2/w_1|\le C$,
+so length along the seam is comparable to $dt$.
+Thus the integral of the cube along
 this seam is $O(l)$, whereas for every fixed $0<r<1/2$ the integral of the size on
 $|t|<r$ is at least $c l\log(r/l)$ for $l<r$. For all sufficiently large
-$j$ every such seam in block $j$ lies in $(-r,r)^2$ up to height $r$.
+$j$ all the seams in block $j$ lie in $(-r,r)^2$ up to absolute
+height $r_* = r/(2+2|\alpha|)$. Use $r_*$ in the logarithm.
 The contrast is quantified by
 \[
  \sum_{j\ge1}2^j l_j=\sum_{j\ge1}\frac{1}{8j^2}<\infty,\qquad
  \sum_{j\ge1}2^j l_j\,j=\sum_{j\ge1}\frac{1}{8j}=\infty .
 \]
-Since $\log(r/l_j)\ge c j$ eventually, the jump part alone would force
+Since $\log(r_*/l_j)\ge c j$ eventually, the jump part alone would force
 infinite variation on this square. Thus $Du$ fails to be BV on every
 neighborhood of the accumulation point.
 
@@ -2265,18 +2992,60 @@ nearest point and convergence of the source sets. Their cubic jump measures have
 total mass by the gap estimate.
 
 Take one weak measure limit on the closure. Formula \eqref{eq:flux} and the BV rule give
-the common production bound for the limit for every smooth entropy. This proves membership
+the common production bound for the limit for every test entropy. This proves membership
 in $\mathcal A$ and finiteness in \eqref{eq:limit} for a genuinely non-BV field.
 
 \section{Scope and verification}
 
-The periodic formula leaves open the existence and geometry of minimizing
-cells. For $-1/100\le k<0$ Theorem~\ref{thm:strict} excludes a flat
-optimum for the vertical reversal. It gives an upper bound on the
-infimum and leaves the optimality of the lattice open.
-Equation~\eqref{eq:flat} gives a countable family of tests for
-each chord. A finite geometric criterion for a norm to admit flat optimal
-profiles on every chord would require further information.
+In Theorem~\ref{thm:ellipse} the row gives a sharp limiting price
+in the sector specified by $m$.
+For the quartics, Theorem~\ref{thm:strict} gives a strict comparison
+with the flat layer but does not identify the exact price. In either
+case it is important to distinguish a sharp sequence from a single
+optimal cell.
+
+\begin{proposition}[Exact ends]\label{prop:nonattain}
+For distinct states the infimum defining $g_P$ is never attained
+in the prescribed smooth class.
+\end{proposition}
+\begin{proof}
+At a minimizer with parameter $h$ we could vary the potential in any
+bounded band of the periodic cylinder. Near an affine tail $Dv$ stays
+away from zero, and the equation there is
+\[
+ \Delta^2v=h^{-2}\operatorname{div}\big(W(Dv)DW(Dv)\big).
+\]
+Subtract the upper affine end, writing the periodic difference as $w$.
+If $t_0$ is the lowest height above which $w$ vanishes identically,
+it is finite because the lower slope differs. In a band about $t_0$
+we have $|\Delta^2 w|\le C|D^2w|$, hence for
+$Z=(w,Dw,\Delta w)$,
+$|\Delta Z|\le C(|Z|+|DZ|)$.
+
+For completeness translate $t_0$ to zero. In $|t|<1/2$ put
+$\varphi=t+t^2/2$. For a periodic scalar $f$ supported in a compact
+subband and $\sigma\ge1$,
+\[
+ \sigma^3\|e^{\sigma\varphi}f\|_2^2+
+ \sigma\|e^{\sigma\varphi}Df\|_2^2
+ \le C\|e^{\sigma\varphi}\Delta f\|_2^2 .
+\]
+Indeed the conjugated operator on $g=e^{\sigma\varphi}f$ has symmetric
+part $S=\Delta+\sigma^2(\varphi')^2$ and skew part
+$B=-2\sigma\varphi'\partial_t-\sigma$. Integrating by parts gives
+\[
+ 2\langle Sg,Bg\rangle
+   =4\sigma\|\partial_tg\|_2^2+4\sigma^3\|\varphi'g\|_2^2 .
+\]
+Since $\varphi'\ge1/2$, this and $\|Sg\|_2^2$ also control
+$\sigma\|Dg\|_2^2$ by testing $Sg$ against $\sigma g$.
+Apply the estimate componentwise to $Z$ cut off to zero below
+$-2a$ and unchanged above $-a$, with $a>0$ small in the band.
+For large $\sigma$ absorb the terms from $\Delta Z$. The squared
+cutoff error is $O(e^{2\sigma\varphi(-a)})$. Sending $\sigma$ to
+infinity forces $Z=0$ above $-a/2$, a contradiction.
+\end{proof}
+
 The concentration assertion concerns the limit state's productions. Arbitrary approximating
 sequences may carry excess energy. The use of central symmetry occurs in the paired step
 fluxes, the turning primitive and the reversal of the two source constructions. The proof
@@ -2284,21 +3053,25 @@ makes no assertion for noncentrally symmetric curves, vanishing curvature or pre
 boundary traces.
 
 \paragraph{Scope of the companion checks.}
-The companion program checks a rational bracket for $\pi$, the
-remainder constants and the two saving estimates in
-Theorem~\ref{thm:strict}. It tests the trace inequality and its equality
+The companion program reproduces the rational bounds on $\pi$,
+the fifteen coefficients, both tail estimates and the savings in
+Theorem~\ref{thm:strict} from the recurrences above. It tests the trace inequality and its equality
 case on $177$ symmetric semidefinite integer matrices with entries
-from $-4$ to $4$. It also tests the seam and cutoff identities, finite block weights, and
+from $-4$ to $4$. It checks the elliptic shear and calibration formulas
+at $136$ rational parameter pairs, including the two sector boundaries.
+It also tests the seam and cutoff identities, finite block weights, and
 selected algebraic identities in the joining and slicing arguments.
 It enumerates all $2{,}055$ noncrossing matchings with two through
 sixteen endpoints and tests both signs on binary traces of length at most twelve.
 Separate numerical tests compare \eqref{eq:seam} and \eqref{eq:reduced}, approximate the first
 variation, and evaluate eighteen signed turning integrals on disks.
+They also check sixteen angular modes and compare the curved seam
+and the linearized formula of Section~\ref{sec:near} in six directions.
 The compactness, rectifiability, sublevel, trace and recovery arguments
 are analytic. The finite checks do not certify these arguments.
 
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 
@@ -2356,7 +3129,8 @@ Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{1} (2002), no.~1, 187--202.
 \bibitem{Jin}
 K.~Jin,
 \href{https://github.com/MColbrook/AIM/tree/main/research/solutions/156-eikonal-entropy-concentration}{\emph{Concentration of entropy production for the planar eikonal equation}},
-AIM problem~156, preprint, 2026.
+AIM problem~156, \href{https://github.com/MColbrook/AIM/pull/207}{pull request
+\#207}, 2026.
 
 \bibitem{JK}
 W.~Jin and R.~V.~Kohn,
@@ -2368,6 +3142,18 @@ X.~Lamy, A.~Lorent and G.~Peng,
 \doi{10.1080/03605302.2022.2118609}{On a generalized Aviles--Giga functional:
 compactness, zero-energy states, regularity estimates and energy bounds},
 Comm. Partial Differential Equations \textbf{47} (2022), no.~11, 2270--2308.
+
+\bibitem{LLPrig}
+X.~Lamy, A.~Lorent and G.~Peng,
+\emph{On regularity and rigidity of $2\times2$ differential inclusions
+into non-elliptic curves},
+preprint, \href{https://arxiv.org/abs/2404.02121v2}{arXiv:2404.02121v2}, 2026.
+
+\bibitem{LM}
+X.~Lamy and E.~Marconi,
+\doi{10.4171/RMI/1614}{Rectifiability of entropy productions for weak
+solutions of the 2D eikonal equation with supercritical regularity},
+Rev. Mat. Iberoam., published online, 2026.
 
 \bibitem{Murat}
 F.~Murat,

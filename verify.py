@@ -7,7 +7,7 @@ floating point quadrature. No numerical test certifies a continuum limit.
 from fractions import Fraction as Q
 from functools import lru_cache
 from itertools import product
-from math import acos, atan2, cos, fsum, hypot, pi, sin, sqrt
+from math import acos, atan2, comb, cos, fsum, hypot, pi, sin, sqrt
 
 
 def check(ok, item):
@@ -25,6 +25,88 @@ def atan_bounds(m):
     return s, s + Q(1, 33*m**33)
 
 
+@lru_cache(None)
+def moment(i, j):
+    """M_ij in the slope integral as an exact pair (constant, pi coefficient)."""
+    if j == 0:
+        return Q(1, 2*i+3), Q(0)
+    if j == 1:
+        if i == -1:
+            return -Q(1), Q(1, 2)
+        a, b = moment(i-1, 1)
+        n = 2*i+3
+        return ((n-1)*a-Q(1, n))/n, (n-1)*b/n
+    a, b = moment(i, j-1)
+    return ((2*j-3)*a+Q(1, 2*i+2*j+1))/(2*j-2), (2*j-3)*b/(2*j-2)
+
+
+@lru_cache(None)
+def slope_moment(i, j):
+    # Integral of r_t^i r_s^j. Expand both powers using r_t=2/(1+t^2)-1.
+    a, b = Q(0), Q(0)
+    for u in range(i+1):
+        for v in range(j+1):
+            weight = comb(i, u)*comb(j, v)*(-2)**(u+v)*(-1)**(i+j)
+            x, y = moment(u, v)
+            a += weight*x
+            b += weight*y
+    return a, b
+
+
+@lru_cache(None)
+def binomial_weight(a, n):
+    if not n:
+        return Q(1)
+    return binomial_weight(a, n-1)*(a+n-1)/n
+
+
+def slope_coefficient(n):
+    a, b = binomial_weight(Q(1, 4), n)/3, Q(0)
+    # d and e specify which linear numerator terms are used.
+    for d, e in product((0, 1), repeat=2):
+        for i in range(n+1-d-e):
+            j = n-d-e-i
+            weight = (-1)**(d+e)*binomial_weight(Q(7, 4), i)*binomial_weight(Q(1, 2), j)
+            x, y = slope_moment(2*i+d, 2*j+e)
+            a -= weight*x
+            b -= weight*y
+    return a, b
+
+
+def full_quartic_range():
+    lower, upper = Q(31415926, 10**7), Q(31415927, 10**7)
+    check(slope_coefficient(0) == (0, 0), 'constant term')
+    check(slope_coefficient(1) == (-Q(46, 15), 1), 'slope derivative')
+    check(slope_coefficient(2) == (-Q(1733, 450), Q(49, 40)), 'second coefficient')
+    groups = [(1, 1, Q(749, 10), 75), (2, 2, -3, -2), (3, 3, -25, -24),
+              (4, 6, -41, -33), (7, 10, -44, -41), (11, 15, -44, -42)]
+    for start, end, left, right in groups:
+        for n in range(start, end+1):
+            a, b = slope_coefficient(n)
+            for bound in (lower, upper):
+                check(left < 1000*(a+b*bound) < right, ('slope coefficient', n))
+    rho = (16+Q(9, 4))/34
+    tail = Q(5, 3*2**14)*binomial_weight(Q(9, 4), 16)/(1-rho)
+    check(tail < Q(7, 1000), 'tail from degree sixteen')
+    rem = Q(45, 1000)
+    check(Q(3, 1000)+Q(25, 2000)+Q(44, 2000)+Q(7, 1000) < rem, 'series error')
+    check(Q(4, 5)**4 < Q(1, 2), 'slope prefactor')
+    check(Q(4, 5)*(Q(749, 10000)-rem/2) > Q(1, 24), 'full-range saving')
+    check(Q(2, 3)*(2*Q(75, 1000)+2*rem) < Q(1, 6), 'small k remainder')
+    check(Q(149, 1000)-Q(1, 600) > Q(147, 1000) > Q(3, 40), 'small k saving')
+    check(Q(147, 1000*10000) == Q(147, 10**7), 'specific saving')
+    # d_2 through d_15 are negative by the table. The geometric
+    # majorant for n >= 16 also controls the differentiated tail.
+    dmin = Q(749, 10000)-rem/2
+    check(Q(7, 2000)*(15+rho/(1-rho)) < Q(57, 1000) < Q(5, 4)*dmin,
+          'monotonicity of the normalized row saving')
+    z = Q(1, 401)
+    check(2*(1-5*z/4)*(Q(749, 10000)-rem*z) > Q(149, 1000),
+          'minimum on the local interval')
+    check(Q(149, 1000*10000) == Q(149, 10**7), 'improved specific saving')
+    print('Exact slope series: 15 coefficients and tail, saving > |k|/24 for -4 < k < 0')
+
+
 def exact_lattice():
     # Machin identity. (5+i)^4/(239+i) lies on the positive diagonal.
     a, b = 5, 1
@@ -35,6 +117,7 @@ def exact_lattice():
     lo239, hi239 = atan_bounds(239)
     lo, hi = 16*lo5-4*hi239, 16*hi5-4*lo239
     check(Q(31415926, 10**7) < lo < hi < Q(31415927, 10**7), 'pi')
+    full_quartic_range()
     # The constant in int theta*cos^3 theta follows from
     # int sin=1, int sin^3=int_0^1 (1-t^2) dt.
     sin3 = 1-Q(1, 3)
@@ -51,7 +134,7 @@ def exact_lattice():
     k = -Q(1, 10000)
     delta = k/(8-k)
     check(delta == -Q(1, 80001) and 8*delta/(1+delta) == k, 'delta')
-    # Verify uniform rational majorants on |k|<=.01.
+    # Independent, coarser local estimates in the original b coordinate.
     h = Q(1, 100)
     check(-h/(8+h) == -Q(1, 801), 'quartic interval endpoint')
     den = 1-h/4
@@ -96,8 +179,38 @@ def exact_lattice():
     check(1-Q(1, 2) > 0, 'scaled height')
     print('Exact lattice: derivative in (%.12f, %.12f)' %
           (float(diff_lo)-1e-12, float(diff_hi)+1e-12))
-    print('Exact interval: (flat - competitor)/R > 3|k|/40 for -1/100 <= k < 0')
-    print('Exact bound: (flat - competitor)/R > 0.0000147 for delta=-1/80001')
+    print('Exact interval: increasing normalized saving, (flat - competitor)/R > 0.149|k| for -1/100 <= k < 0')
+    print('Exact bound: (flat - competitor)/R > 0.0000149 for delta=-1/80001')
+
+
+def ellipse_checks():
+    # Rational slopes in principal axes, with both sector endpoints.
+    samples = 0
+    for i in range(1, 9):
+        r = Q(i, 8)
+        for j in range(17):
+            t = Q(j, 8)
+            # M = diag(1,r), n proportional to (t,1), tau to (1,-t).
+            a = (1+r*t*t)/(1+t*t)
+            c = (r+t*t)/(1+t*t)
+            d = (1-r)*t/(1+t*t)
+            det = a*c-d*d
+            check(det == r, 'chord frame determinant')
+            gamma = d/c
+            scale = 1+gamma*gamma
+            row = (c*c+d*d)/det
+            check(row == (t*t/r+r)/(1+t*t) == scale*c*c/det, 'sheared cost')
+            # m and Jm are proportional to (r,-t) and (t,r).
+            beta = (r*r+t*t/r)/(t*t+r)
+            check((beta <= 1) == (r == 1 or t <= r), 'calibrated sector')
+            check((beta-gamma*gamma)/scale == row, 'matched calibration')
+            check((c >= a) == (r == 1 or t >= 1), 'flat sector')
+            check((row < 1) == (r < 1 and t*t < r), 'strict sector')
+            if r <= t <= 1:
+                check(abs(r-t*t) <= (1-r)*t, 'intermediate sector')
+                check(2*t/(1+t*t) <= min(1, row), 'intermediate bounds')
+            samples += 1
+    print('Exact ellipse samples: %d shear and calibration comparisons' % samples)
 
 
 def exact_local_identities():
@@ -257,10 +370,12 @@ def lattice(k):
 
 def numerical_lattice():
     vals = {}
-    for k in (0, -0.0001, 0.0001, -0.01, 0.01):
+    for k in (0, -0.0001, 0.0001, -0.01, 0.01, -1., -2., -3., -3.99):
         a, b = lattice(k)
         close(a, b, 5e-9)
         vals[k] = a
+        if k < 0:
+            check(8/3-a > abs(k)/24, ('sample saving', k))
     close(vals[0], 8/3)
     derivative = (vals[.0001]-vals[-.0001])/.0002
     close(derivative, 2*pi-92/15, 2e-8)
@@ -274,6 +389,65 @@ def numerical_lattice():
     close(wall_term-2/15, derivative, 2e-8)
     print('Quadrature: (25) and (26) agree; I/R=%.12f, d(I/R)/dk=%.10f' %
           (vals[-.0001], derivative))
+
+
+def numerical_row():
+    # Central symmetry without a common reflection axis. Solve for the
+    # supporting points and then for the equality of the two distances.
+    def perturbation(q):
+        return .7*cos(2*q)+.5*sin(4*q)+.1*cos(6*q+.45)
+
+    def kernel(t):
+        s = sin(t)
+        return 2*s-(2+s)/(1+s)**2
+
+    close(integrate(kernel, 0, pi/2), 1/3)
+    for j in range(1, 17):
+        value = integrate(lambda t: kernel(t)*cos(2*j*t), 0, pi/2)
+        check(-10/(4*j*j) < value < 0, ('angular mode', j))
+
+    def excess(beta, amplitude):
+        def support(x, y):
+            angle = atan2(y, x)
+            a = angle
+            for _ in range(4):
+                q = a+beta-pi/2
+                radius = 1+amplitude*perturbation(q)
+                dr = amplitude*(-1.4*sin(2*q)+2*cos(4*q)-.6*sin(6*q+.45))
+                ddr = amplitude*(-2.8*cos(2*q)-8*sin(4*q)-3.6*cos(6*q+.45))
+                c, s = cos(a-angle), sin(a-angle)
+                a -= (dr*c-radius*s)/((ddr-radius)*c-2*dr*s)
+            radius = 1+amplitude*perturbation(a+beta-pi/2)
+            return radius*cos(a), radius*sin(a)
+
+        def seam(theta):
+            b, y = cos(theta), sin(theta)
+            shift = 0.
+            for _ in range(5):
+                p, q = support(shift+b, y), support(shift-b, y)
+                dx, dy = p[0]-q[0], p[1]-q[1]
+                diff = shift*dx+b*(p[0]+q[0])+y*dy
+                shift -= diff/dx
+            check(dx > 0 and abs(diff) < 1e-13, 'curved seam')
+
+            def potential(s):
+                x, z = q[0]+s*dx, q[1]+s*dy
+                r = 1+amplitude*perturbation(atan2(z, x)+beta-pi/2)
+                return 1-(x*x+z*z)/(r*r)
+
+            value = integrate(potential, 0, .5)+integrate(potential, .5, 1)
+            return 2*(dx*dx+dy*dy)*value/(dx*b*b)
+
+        return integrate(seam, 0, pi/2)-8*(1+amplitude*perturbation(beta))/3
+
+    for beta in (0., .23, .61, .87, 1.27, 2.11):
+        def variation(t):
+            return 4*kernel(t)*(perturbation(beta+t)+perturbation(beta-t)
+                                -2*perturbation(beta))
+        step = 1e-5
+        direct = (excess(beta, step)-excess(beta, -step))/(2*step)
+        close(direct, integrate(variation, 0, pi/2), 2e-6)
+    print('Quadrature: 16 angular modes and 6 curved-seam first variations')
 
 
 def dot(x, y):
@@ -409,9 +583,11 @@ def tail_and_blocks():
 
 if __name__ == '__main__':
     exact_lattice()
+    ellipse_checks()
     exact_local_identities()
     boundary_counts()
     numerical_lattice()
+    numerical_row()
     turning_and_collar()
     tail_and_blocks()
     print('PASS. Analytic compactness, covering and recovery arguments require proof review.')
